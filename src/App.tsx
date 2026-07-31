@@ -188,10 +188,10 @@ export default function App() {
     };
   }, [settings.theme]);
   useEffect(() => {
-    if (!easterEgg) return;
+    if (!easterEgg || !showBingoPage) return;
     const timer = window.setTimeout(() => setEasterEgg(undefined), 4600);
     return () => clearTimeout(timer);
-  }, [easterEgg]);
+  }, [easterEgg, showBingoPage]);
   useEffect(() => {
     if (mistakeIndex === undefined) return;
     const timer = window.setTimeout(() => setMistakeIndex(undefined), 620);
