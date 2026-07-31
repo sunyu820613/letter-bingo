@@ -47,6 +47,14 @@
 - Source changes: `src/features/audio/bingoCelebrationAudio.ts`, `src/App.tsx`, `src/features/audio/webAudio.ts`, `src/i18n/translations.ts`, `tests/bingoCelebrationAudio.test.ts`, and `tests/bingoAudio.e2e.ts`.
 - Tests: unit coverage checks OGG preference, singleton reset, volume normalization, OGG playback fallback, and direct WAV selection. Playwright mocks `HTMLMediaElement.play` and confirms one play per round, no replay after Continue/pause/resume, replay after a new game, sound-off suppression, no audio 404, and no unsupported-media console errors.
 
+## Perfect-Streak Easter Eggs
+- Added three local CSS-only rewards: rocket launch, rising balloons, and a mole holding a localized `SPLENDID!` sign. No assets, network requests, dependencies, or extra audio are required.
+- A visible reward is selected randomly after three flawless Bingo rounds. Wrong unmarked-letter clicks reset the streak; already marked, paused, and modal interactions do not count as mistakes.
+- New games and Continue both create a fresh round boundary. Restarting after a completed Bingo preserves the streak; returning to Settings or abandoning a round clears it. Random selection avoids immediately repeating the prior reward.
+- Rewards render inside the existing Bingo dialog beneath the dialog content, remain non-interactive, use the active theme accent color, and respect low/high motion plus system reduced-motion behavior.
+- Added `src/features/bingo/EasterEgg.tsx`, `src/features/bingo/EasterEgg.module.css`, `src/features/bingo/easterEggLogic.ts`, and `tests/easterEgg.e2e.ts`; updated App state flow, translations, and Bingo logic tests.
+- Verification: `npm run build` passed, `npm run test` passed (16 tests), and `npx playwright test` passed (38 tests), including three flawless rounds and wrong-click streak reset.
+
 ## Known Issues
 - Vite warns that the lazy-loaded R3F chunk exceeds its advisory size threshold; this is non-blocking and does not affect the verified build or game flows.
 - On browsers that block Web Audio after refresh, background music needs an explicit off/on gesture. The application degrades safely if Web Audio is unavailable.

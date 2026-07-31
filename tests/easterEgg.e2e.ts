@@ -1,0 +1,75 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const completeFirstRow = async (page: Page) => {
+  const board = page.locator('[aria-label="Bingo board"] button');
+  const targets = await board.evaluateAll((cells) =>
+    cells.slice(0, 3).map((cell) => cell.textContent?.toUpperCase()),
+  );
+
+  for (let attempt = 0; attempt < 26; attempt += 1) {
+    const current = (
+      await page.locator("aside strong").innerText()
+    ).toUpperCase();
+    const index = targets.indexOf(current);
+    if (index >= 0) await board.nth(index).click();
+    if (await page.getByRole("dialog").count()) return;
+    await page.getByRole("button", { name: "Draw next" }).click();
+  }
+
+  throw new Error("Could not complete the first Bingo row");
+};
+
+const startPerfectRound = async (page: Page) => {
+  await page.getByRole("button", { name: "Start game" }).click();
+  await completeFirstRow(page);
+};
+
+test("three flawless new games show one random Easter egg", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Board size").selectOption("3");
+
+  await startPerfectRound(page);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Play again" }).click();
+
+  await completeFirstRow(page);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Play again" }).click();
+
+  await completeFirstRow(page);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(1);
+  await expect(page.locator("[data-easter-egg]")).toHaveAttribute(
+    "data-easter-egg",
+    /rocket|balloons|mole/,
+  );
+  await expect(page.locator("[data-easter-egg]")).toHaveAttribute(
+    "data-locale",
+    "en",
+  );
+});
+
+test("a wrong click resets the perfect-game streak", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Board size").selectOption("3");
+  await page.getByRole("button", { name: "Start game" }).click();
+  const board = page.locator('[aria-label="Bingo board"] button');
+  const current = await page.locator("aside strong").innerText();
+  const wrongIndex = await board.evaluateAll(
+    (cells, letter) =>
+      cells.findIndex(
+        (cell) => cell.textContent?.toUpperCase() !== letter.toUpperCase(),
+      ),
+    current,
+  );
+  await board.nth(wrongIndex).click();
+  await completeFirstRow(page);
+  await page.getByRole("button", { name: "Play again" }).click();
+
+  await completeFirstRow(page);
+  await page.getByRole("button", { name: "Play again" }).click();
+
+  await completeFirstRow(page);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(0);
+});

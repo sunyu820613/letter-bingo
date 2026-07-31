@@ -1,0 +1,263 @@
+.reward {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.announce {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rocketScene,
+.balloonScene,
+.moleScene {
+  position: absolute;
+  inset: auto 0 0;
+  pointer-events: none;
+}
+.rocketScene {
+  inset-inline-start: 8%;
+  inset-block-end: 7%;
+  inline-size: 94px;
+  block-size: 138px;
+  transform: rotate(-37deg);
+}
+.rocketBody {
+  position: absolute;
+  inset: 12px 22px 24px;
+  border-radius: 54% 54% 16% 16%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 72%, transparent);
+}
+.rocketBody::before {
+  content: "";
+  position: absolute;
+  inset: auto -20px 4px;
+  border-block: 15px solid transparent;
+  border-inline-end: 22px solid var(--accent);
+}
+.rocketWindow {
+  position: absolute;
+  inset: 30px 36px auto;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #07141a;
+  border: 3px solid #fff;
+}
+.rocketFlame {
+  position: absolute;
+  inset: auto 35px -20px;
+  width: 30px;
+  height: 48px;
+  background: #ffd18a;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  filter: drop-shadow(0 0 10px #ffd18a);
+}
+.balloonScene {
+  inset-inline-end: 8%;
+  inset-block-end: -8%;
+  inline-size: 180px;
+  block-size: 290px;
+}
+.balloonScene i {
+  position: absolute;
+  width: 48px;
+  height: 62px;
+  border-radius: 50% 50% 46% 46%;
+  background: var(--accent);
+  box-shadow:
+    inset -8px -10px 0 rgb(0 0 0/0.12),
+    0 0 20px color-mix(in srgb, var(--accent) 48%, transparent);
+}
+.balloonScene i::after {
+  content: "";
+  position: absolute;
+  inset: 58px 23px auto;
+  width: 1px;
+  height: 96px;
+  background: #fff8;
+}
+.balloonScene i:nth-child(1) {
+  inset: 150px 7px;
+}
+.balloonScene i:nth-child(2) {
+  inset: 92px 51px;
+  background: #ffd18a;
+}
+.balloonScene i:nth-child(3) {
+  inset: 164px 94px;
+  background: #fff;
+}
+.balloonScene i:nth-child(4) {
+  inset: 35px 100px;
+  background: #b66f78;
+}
+.balloonScene i:nth-child(5) {
+  inset: 105px 126px;
+  background: #7ccbd9;
+}
+.moleScene {
+  inset-inline-start: 50%;
+  inset-block-end: 0;
+  width: 230px;
+  height: 218px;
+  transform: translateX(-50%);
+}
+.mound {
+  position: absolute;
+  inset: auto 0 0;
+  height: 72px;
+  border-radius: 50% 50% 0 0;
+  background: color-mix(in srgb, var(--paper) 72%, #000);
+  border-top: 4px solid var(--accent);
+}
+.moleHead {
+  position: absolute;
+  inset: auto 69px 43px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50% 50% 43% 43%;
+  background: #80563d;
+  border: 4px solid #fff;
+  box-shadow: inset 0 -18px 0 #62402d;
+}
+.moleHead::before,
+.moleHead::after {
+  content: "";
+  position: absolute;
+  inset: -19px auto auto 2px;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #80563d;
+  border: 3px solid #fff;
+}
+.moleHead::after {
+  inset-inline-start: auto;
+  inset-inline-end: 2px;
+}
+.moleScene b {
+  position: absolute;
+  inset: 17px 17px auto;
+  padding: 13px 11px;
+  background: #fff;
+  color: #07141a;
+  border: 4px solid var(--accent);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  transform: rotate(-4deg);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 56%, transparent);
+}
+.low .rocketScene,
+.low .balloonScene,
+.low .moleScene {
+  opacity: 1;
+}
+.balanced .rocketScene {
+  animation: rocket-flight 3.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.balanced .balloonScene {
+  animation: balloon-rise 4.5s ease-in both;
+}
+.balanced .moleScene {
+  animation: mole-pop 3.2s ease-in-out both;
+}
+.high .rocketScene {
+  animation: rocket-flight 2.8s cubic-bezier(0.12, 0.9, 0.18, 1) both;
+}
+.high .balloonScene {
+  animation: balloon-rise 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.high .moleScene {
+  animation: mole-pop 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.high .rocketFlame {
+  animation: flame-pulse 0.16s ease-in-out infinite alternate;
+}
+.high .balloonScene i {
+  animation: balloon-wobble 0.9s ease-in-out infinite alternate;
+}
+.high .moleScene b {
+  animation: sign-wave 0.45s ease-in-out 4 alternate;
+}
+@keyframes rocket-flight {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, 50px, 0) rotate(-37deg) scale(0.72);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(88vw, -112vh, 0) rotate(-37deg) scale(1.05);
+  }
+}
+@keyframes balloon-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0) rotate(-4deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-25px, -115vh, 0) rotate(5deg);
+  }
+}
+@keyframes mole-pop {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 105%);
+  }
+  15%,
+  76% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  88% {
+    opacity: 1;
+    transform: translate(-50%, 8%);
+  }
+}
+@keyframes flame-pulse {
+  to {
+    transform: scaleY(1.28);
+    filter: drop-shadow(0 0 18px #fff);
+  }
+}
+@keyframes balloon-wobble {
+  to {
+    translate: 7px -5px;
+    rotate: 4deg;
+  }
+}
+@keyframes sign-wave {
+  to {
+    rotate: 4deg;
+  }
+}
+@media (max-width: 760px) {
+  .rocketScene {
+    inset-inline-start: 1%;
+    transform: scale(0.72) rotate(-37deg);
+  }
+  .balloonScene {
+    inset-inline-end: -8%;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
+  .moleScene {
+    transform: translateX(-50%) scale(0.78);
+    transform-origin: bottom;
+  }
+}

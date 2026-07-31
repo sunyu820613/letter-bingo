@@ -24,6 +24,8 @@ const values = {
     history: "Drawn",
     remaining: "Remaining",
     bingo: "BINGO",
+    perfectReward: "Three flawless rounds, splendid!",
+    splendid: "SPLENDID!",
     restart: "Play again",
     sound: "Sound",
     effectsVolume: "Effects volume",
@@ -71,6 +73,9 @@ const values = {
     history: "\u5df2\u62bd\u53d6",
     remaining: "\u5269\u4f59",
     bingo: "\u5bbe\u679c",
+    perfectReward:
+      "\u8fde\u7eed\u4e09\u5c40\u5b8c\u7f8e\uff0c\u592a\u68d2\u4e86\uff01",
+    splendid: "\u592a\u68d2\u4e86\uff01",
     restart: "\u518d\u73a9\u4e00\u6b21",
     sound: "\u97f3\u6548",
     effectsVolume: "\u97f3\u6548\u97f3\u91cf",
@@ -119,6 +124,9 @@ const values = {
     history: "\u5f15\u3044\u305f\u6587\u5b57",
     remaining: "\u306e\u3053\u308a",
     bingo: "\u30d3\u30f3\u30b4",
+    perfectReward:
+      "3\u30b2\u30fc\u30e0\u9023\u7d9a\u30d1\u30fc\u30d5\u30a7\u30af\u30c8\uff01",
+    splendid: "\u3059\u3070\u3089\u3057\u3044\uff01",
     restart: "\u3082\u4e00\u5ea6\u3042\u305d\u3076",
     sound: "\u97f3",
     effectsVolume: "\u52b9\u679c\u97f3\u91cf",

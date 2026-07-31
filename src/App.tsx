@@ -2,6 +2,11 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { audioManifest, type Voice } from "./data/audioManifest";
 import { t, type Locale } from "./i18n/translations";
 import { canMark, nextDraw, remainingDraws } from "./features/bingo/game";
+import { EasterEgg } from "./features/bingo/EasterEgg";
+import {
+  pickEasterEgg,
+  type EasterEgg as EasterEggKind,
+} from "./features/bingo/easterEggLogic";
 import { audioScene } from "./features/audio/webAudio";
 import {
   playBingoCelebration,
@@ -148,12 +153,21 @@ export default function App() {
   const [marked, setMarked] = useState<Set<number>>(new Set());
   const [bingo, setBingo] = useState(false);
   const [countdown, setCountdown] = useState(0);
+  const [easterEgg, setEasterEgg] = useState<EasterEggKind | undefined>(
+    undefined,
+  );
   const audio = useRef<HTMLAudioElement | null>(null);
   const calledRef = useRef<string[]>([]);
   const currentRef = useRef<string | undefined>(undefined);
   const drawing = useRef(false);
   const previousBingoRef = useRef(false);
   const celebrationLockedRef = useRef(false);
+  const markedRef = useRef<Set<number>>(new Set());
+  const perfectStreakRef = useRef(0);
+  const roundHadMistakeRef = useRef(false);
+  const roundIdRef = useRef(0);
+  const settledRoundIdRef = useRef(-1);
+  const lastEasterEggRef = useRef<EasterEggKind | undefined>(undefined);
   const copy = (key: Parameters<typeof t>[1]) => t(settings.locale, key);
   const drawn = history;
   const pool = makePool(settings.mode);
@@ -176,6 +190,11 @@ export default function App() {
       delete document.documentElement.dataset.theme;
     };
   }, [settings.theme]);
+  useEffect(() => {
+    if (!easterEgg) return;
+    const timer = window.setTimeout(() => setEasterEgg(undefined), 4600);
+    return () => clearTimeout(timer);
+  }, [easterEgg]);
   useEffect(() => {
     let active = true;
     setBackground("");
@@ -223,6 +242,13 @@ export default function App() {
     });
   };
   const start = () => {
+    const preserveStreak =
+      bingo && settledRoundIdRef.current === roundIdRef.current;
+    if (!preserveStreak) perfectStreakRef.current = 0;
+    roundIdRef.current += 1;
+    roundHadMistakeRef.current = false;
+    settledRoundIdRef.current = -1;
+    setEasterEgg(undefined);
     const firstLetter = nextDraw(shuffle(pool), []);
     calledRef.current = firstLetter ? [firstLetter] : [];
     currentRef.current = firstLetter;
@@ -233,7 +259,8 @@ export default function App() {
     setBoard(createBoard(settings.size, settings.mode));
     setHistory([]);
     setCurrent(firstLetter);
-    setMarked(new Set());
+    markedRef.current = new Set();
+    setMarked(markedRef.current);
     setBingo(false);
     setPaused(false);
     setPlaying(true);
@@ -242,8 +269,26 @@ export default function App() {
       audioScene.feedback(settings.theme, settings.effectsVolume);
   };
   const continueGame = () => {
+    roundIdRef.current += 1;
+    roundHadMistakeRef.current = false;
+    settledRoundIdRef.current = -1;
+    setEasterEgg(undefined);
     setBingo(false);
     setPaused(false);
+  };
+  const settlePerfectRound = () => {
+    if (settledRoundIdRef.current === roundIdRef.current) return;
+    settledRoundIdRef.current = roundIdRef.current;
+    if (roundHadMistakeRef.current) {
+      perfectStreakRef.current = 0;
+      return;
+    }
+    perfectStreakRef.current += 1;
+    if (perfectStreakRef.current < 3) return;
+    perfectStreakRef.current = 0;
+    const nextEgg = pickEasterEgg(lastEasterEggRef.current);
+    lastEasterEggRef.current = nextEgg;
+    setEasterEgg(nextEgg);
   };
   useEffect(() => {
     const isFirstBingo =
@@ -300,16 +345,23 @@ export default function App() {
     return () => input.removeEventListener("click", onClick, true);
   }, [settings.locale, settings.backgroundMusic, settings.theme]);
   const mark = (index: number) => {
-    if (!canMark(board[index], current, paused) || bingo) return;
-    setMarked((previous) => {
-      const next = new Set(previous);
-      next.add(index);
-      const won = hasBingo(next, settings.size);
-      setBingo(won);
-      if (!won && settings.sound)
-        audioScene.feedback(settings.theme, settings.effectsVolume);
-      return next;
-    });
+    if (paused || bingo || markedRef.current.has(index)) return;
+    if (!canMark(board[index], current, false)) {
+      roundHadMistakeRef.current = true;
+      return;
+    }
+    const next = new Set(markedRef.current);
+    next.add(index);
+    markedRef.current = next;
+    setMarked(next);
+    const won = hasBingo(next, settings.size);
+    if (won) {
+      settlePerfectRound();
+      setBingo(true);
+      return;
+    }
+    if (settings.sound)
+      audioScene.feedback(settings.theme, settings.effectsVolume);
   };
   const rootStyle = {
     "--theme-image": background ? `url(${background})` : "none",
@@ -509,6 +561,8 @@ export default function App() {
           className={styles.textButton}
           onClick={() => {
             audio.current?.pause();
+            perfectStreakRef.current = 0;
+            setEasterEgg(undefined);
             setPlaying(false);
           }}
         >
@@ -571,6 +625,15 @@ export default function App() {
       </section>
       {bingo && (
         <div className={styles.bingo} role="dialog" aria-modal="true">
+          {easterEgg && (
+            <EasterEgg
+              kind={easterEgg}
+              locale={settings.locale}
+              motion={settings.motion}
+              message={copy("perfectReward")}
+              sign={copy("splendid")}
+            />
+          )}
           <span>{copy("bingo")}</span>
           <h2>{copy("bingo")}</h2>
           <div>

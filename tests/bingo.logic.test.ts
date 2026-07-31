@@ -3,6 +3,10 @@ import { createBoard, hasBingo, makePool } from "../src/features/bingo/logic";
 import { LETTERS, audioManifest } from "../src/data/audioManifest";
 import { t, type TranslationKey } from "../src/i18n/translations";
 import { canMark, nextDraw, remainingDraws } from "../src/features/bingo/game";
+import {
+  EASTER_EGGS,
+  pickEasterEgg,
+} from "../src/features/bingo/easterEggLogic";
 describe("Bingo rules", () => {
   it("creates unique boards in each letter mode", () => {
     for (const mode of ["upper", "lower", "mixed"] as const) {
@@ -87,6 +91,16 @@ describe("data integrity", () => {
         "musicUnavailable",
         "continueGame",
         "boardLabel",
+        "perfectReward",
+        "splendid",
       ].forEach((key) => expect(t(locale, key as TranslationKey)).toBeTruthy());
+  });
+});
+describe("perfect round rewards", () => {
+  it("chooses a deterministic egg without repeating the previous one", () => {
+    expect(pickEasterEgg(undefined, () => 0)).toBe("rocket");
+    expect(pickEasterEgg("rocket", () => 0)).toBe("balloons");
+    expect(pickEasterEgg("rocket", () => 0.999)).toBe("mole");
+    expect(EASTER_EGGS).toHaveLength(3);
   });
 });
