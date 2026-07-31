@@ -189,11 +189,6 @@ export default function App() {
     };
   }, [settings.theme]);
   useEffect(() => {
-    if (!easterEgg || !showBingoPage) return;
-    const timer = window.setTimeout(() => setEasterEgg(undefined), 4600);
-    return () => clearTimeout(timer);
-  }, [easterEgg, showBingoPage]);
-  useEffect(() => {
     if (mistakeIndex === undefined) return;
     const timer = window.setTimeout(() => setMistakeIndex(undefined), 620);
     return () => clearTimeout(timer);
@@ -312,6 +307,7 @@ export default function App() {
       audioScene.feedback(settings.theme, settings.effectsVolume);
   };
   const continueGame = () => {
+    setEasterEgg(undefined);
     setVictory(undefined);
     setVictoryOrigin(undefined);
     setShowBingoPage(false);

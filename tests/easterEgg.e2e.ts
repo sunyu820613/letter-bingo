@@ -92,6 +92,8 @@ test("three flawless new games show one random Easter egg", async ({
     "data-locale",
     "en",
   );
+  await page.waitForTimeout(5000);
+  await expect(page.locator("[data-easter-egg]")).toBeVisible();
 });
 
 test("three flawless new lines after Continue show one random Easter egg", async ({

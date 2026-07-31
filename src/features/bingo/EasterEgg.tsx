@@ -12,7 +12,7 @@ type Props = {
 
 export const EasterEgg = ({ kind, locale, motion, message, sign }: Props) => (
   <div
-    className={`${styles.reward} ${styles[kind]} ${styles[motion]}`}
+    className={`${styles.reward} ${styles[motion]}`}
     aria-live="polite"
     aria-label={message}
     data-easter-egg={kind}

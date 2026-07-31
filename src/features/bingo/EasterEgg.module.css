@@ -1,6 +1,6 @@
-.reward {
-  position: absolute;
-  inset: 0;
+.reward.reward {
+  position: absolute !important;
+  inset: 0 !important;
   z-index: 3;
   overflow: hidden;
   pointer-events: none;
