@@ -15,7 +15,7 @@ import {
 } from "./features/audio/bingoCelebrationAudio";
 import {
   createBoard,
-  hasBingo,
+  bingoLineKeys,
   shuffle,
   type LetterMode,
 } from "./features/bingo/logic";
@@ -161,6 +161,7 @@ export default function App() {
   const previousBingoRef = useRef(false);
   const celebrationLockedRef = useRef(false);
   const markedRef = useRef<Set<number>>(new Set());
+  const celebratedLinesRef = useRef<Set<string>>(new Set());
   const boardCellsRef = useRef(new Map<number, HTMLButtonElement>());
   const perfectStreakRef = useRef(0);
   const roundHadMistakeRef = useRef(false);
@@ -296,6 +297,7 @@ export default function App() {
     setHistory([]);
     setCurrent(firstLetter);
     markedRef.current = new Set();
+    celebratedLinesRef.current = new Set();
     setMarked(markedRef.current);
     setBingo(false);
     setPaused(false);
@@ -399,8 +401,11 @@ export default function App() {
     next.add(index);
     markedRef.current = next;
     setMarked(next);
-    const won = hasBingo(next, settings.size);
-    if (won) {
+    const newLines = bingoLineKeys(next, settings.size).filter(
+      (line) => !celebratedLinesRef.current.has(line),
+    );
+    if (newLines.length) {
+      newLines.forEach((line) => celebratedLinesRef.current.add(line));
       settlePerfectRound();
       const cell = boardCellsRef.current.get(index);
       if (cell) {

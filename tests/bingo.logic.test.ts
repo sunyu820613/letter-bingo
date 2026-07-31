@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createBoard, hasBingo, makePool } from "../src/features/bingo/logic";
+import {
+  bingoLineKeys,
+  createBoard,
+  hasBingo,
+  makePool,
+} from "../src/features/bingo/logic";
 import { LETTERS, audioManifest } from "../src/data/audioManifest";
 import { t, type TranslationKey } from "../src/i18n/translations";
 import { canMark, nextBoardDraw } from "../src/features/bingo/game";
@@ -29,6 +34,10 @@ describe("Bingo rules", () => {
     expect(hasBingo(new Set([0, 3, 6]), 3)).toBe(true);
     expect(hasBingo(new Set([0, 4, 8]), 3)).toBe(true);
     expect(hasBingo(new Set([0, 1, 3]), 3)).toBe(false);
+    expect(bingoLineKeys(new Set([0, 1, 2, 3, 4, 5]), 3)).toEqual([
+      "row-0",
+      "row-1",
+    ]);
   });
   it("marks only an exact-case letter and rejects paused input", () => {
     expect(canMark("a", "A", false)).toBe(false);
