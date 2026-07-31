@@ -1,7 +1,7 @@
 .reward {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   overflow: hidden;
   pointer-events: none;
 }
@@ -196,8 +196,8 @@
     opacity: 1;
   }
   100% {
-    opacity: 0;
-    transform: translate3d(88vw, -112vh, 0) rotate(-37deg) scale(1.05);
+    opacity: 1;
+    transform: translate3d(42vw, -38vh, 0) rotate(-37deg) scale(1.02);
   }
 }
 @keyframes balloon-rise {
@@ -209,15 +209,15 @@
     opacity: 1;
   }
   100% {
-    opacity: 0;
-    transform: translate3d(-25px, -115vh, 0) rotate(5deg);
+    opacity: 1;
+    transform: translate3d(-25px, -48vh, 0) rotate(5deg);
   }
 }
 @keyframes mole-pop {
   0%,
   100% {
-    opacity: 0;
-    transform: translate(-50%, 105%);
+    opacity: 1;
+    transform: translate(-50%, 8%);
   }
   15%,
   76% {

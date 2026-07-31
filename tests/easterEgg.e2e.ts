@@ -69,7 +69,7 @@ test("three flawless new games show one random Easter egg", async ({
   );
 });
 
-test("a wrong click resets the perfect-game streak", async ({ page }) => {
+test("a wrong click resets the streak before three later flawless Bingos", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Board size").selectOption("3");
   await page.getByRole("button", { name: "Start game" }).click();
@@ -91,4 +91,8 @@ test("a wrong click resets the perfect-game streak", async ({ page }) => {
 
   await completeFirstRow(page);
   await expect(page.locator("[data-easter-egg]")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Play again" }).click();
+  await completeFirstRow(page);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(1);
 });
