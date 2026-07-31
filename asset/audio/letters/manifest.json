@@ -1,0 +1,115 @@
+{
+  "locale": "en-US",
+  "pronunciation": "American English letter names",
+  "zPronunciation": "zee",
+  "voices": {
+    "male": "en-US-JasonNeural",
+    "female": "en-US-JennyNeural"
+  },
+  "letters": {
+    "A": {
+      "male": "audio/letters/male/letter_a_male.ogg",
+      "female": "audio/letters/female/letter_a_female.ogg"
+    },
+    "B": {
+      "male": "audio/letters/male/letter_b_male.ogg",
+      "female": "audio/letters/female/letter_b_female.ogg"
+    },
+    "C": {
+      "male": "audio/letters/male/letter_c_male.ogg",
+      "female": "audio/letters/female/letter_c_female.ogg"
+    },
+    "D": {
+      "male": "audio/letters/male/letter_d_male.ogg",
+      "female": "audio/letters/female/letter_d_female.ogg"
+    },
+    "E": {
+      "male": "audio/letters/male/letter_e_male.ogg",
+      "female": "audio/letters/female/letter_e_female.ogg"
+    },
+    "F": {
+      "male": "audio/letters/male/letter_f_male.ogg",
+      "female": "audio/letters/female/letter_f_female.ogg"
+    },
+    "G": {
+      "male": "audio/letters/male/letter_g_male.ogg",
+      "female": "audio/letters/female/letter_g_female.ogg"
+    },
+    "H": {
+      "male": "audio/letters/male/letter_h_male.ogg",
+      "female": "audio/letters/female/letter_h_female.ogg"
+    },
+    "I": {
+      "male": "audio/letters/male/letter_i_male.ogg",
+      "female": "audio/letters/female/letter_i_female.ogg"
+    },
+    "J": {
+      "male": "audio/letters/male/letter_j_male.ogg",
+      "female": "audio/letters/female/letter_j_female.ogg"
+    },
+    "K": {
+      "male": "audio/letters/male/letter_k_male.ogg",
+      "female": "audio/letters/female/letter_k_female.ogg"
+    },
+    "L": {
+      "male": "audio/letters/male/letter_l_male.ogg",
+      "female": "audio/letters/female/letter_l_female.ogg"
+    },
+    "M": {
+      "male": "audio/letters/male/letter_m_male.ogg",
+      "female": "audio/letters/female/letter_m_female.ogg"
+    },
+    "N": {
+      "male": "audio/letters/male/letter_n_male.ogg",
+      "female": "audio/letters/female/letter_n_female.ogg"
+    },
+    "O": {
+      "male": "audio/letters/male/letter_o_male.ogg",
+      "female": "audio/letters/female/letter_o_female.ogg"
+    },
+    "P": {
+      "male": "audio/letters/male/letter_p_male.ogg",
+      "female": "audio/letters/female/letter_p_female.ogg"
+    },
+    "Q": {
+      "male": "audio/letters/male/letter_q_male.ogg",
+      "female": "audio/letters/female/letter_q_female.ogg"
+    },
+    "R": {
+      "male": "audio/letters/male/letter_r_male.ogg",
+      "female": "audio/letters/female/letter_r_female.ogg"
+    },
+    "S": {
+      "male": "audio/letters/male/letter_s_male.ogg",
+      "female": "audio/letters/female/letter_s_female.ogg"
+    },
+    "T": {
+      "male": "audio/letters/male/letter_t_male.ogg",
+      "female": "audio/letters/female/letter_t_female.ogg"
+    },
+    "U": {
+      "male": "audio/letters/male/letter_u_male.ogg",
+      "female": "audio/letters/female/letter_u_female.ogg"
+    },
+    "V": {
+      "male": "audio/letters/male/letter_v_male.ogg",
+      "female": "audio/letters/female/letter_v_female.ogg"
+    },
+    "W": {
+      "male": "audio/letters/male/letter_w_male.ogg",
+      "female": "audio/letters/female/letter_w_female.ogg"
+    },
+    "X": {
+      "male": "audio/letters/male/letter_x_male.ogg",
+      "female": "audio/letters/female/letter_x_female.ogg"
+    },
+    "Y": {
+      "male": "audio/letters/male/letter_y_male.ogg",
+      "female": "audio/letters/female/letter_y_female.ogg"
+    },
+    "Z": {
+      "male": "audio/letters/male/letter_z_male.ogg",
+      "female": "audio/letters/female/letter_z_female.ogg"
+    }
+  }
+}

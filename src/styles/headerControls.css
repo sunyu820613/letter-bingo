@@ -1,0 +1,16 @@
+[class*="gameHeader"] > button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 10px 12px;
+  background: #101b22;
+  border: 1px solid #f8fbfc;
+  color: #f8fbfc;
+  font-weight: 800;
+  text-shadow: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+[class*="gameHeader"] > button:focus-visible {
+  outline: 3px solid #ffd18a;
+  outline-offset: 3px;
+}

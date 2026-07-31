@@ -1,0 +1,4 @@
+import { Canvas } from '@react-three/fiber';
+type AmbientProps = { theme: 'orbital' | 'mecha' | 'crystal' | 'dream' };
+const palette = { orbital: ['#8bd8e8', '#40606d'], mecha: ['#f49a44', '#483a2c'], crystal: ['#dd9caa', '#88b7ab'], dream: ['#d29b56', '#65899c'] } as const;
+export default function Ambient({ theme }: AmbientProps) { const [light, material] = palette[theme]; return <Canvas aria-hidden="true" camera={{ position: [0, 0, 3] }} dpr={[1, 1.5]}><ambientLight intensity={1.1} /><pointLight position={[2, 2, 2]} intensity={4} color={light} /><mesh rotation={theme === 'mecha' ? [0, 0, 0.5] : [0.4, 0.2, 0]}><icosahedronGeometry args={[1.5, theme === 'dream' ? 1 : 2]} /><meshStandardMaterial color={material} wireframe={theme !== 'crystal'} transparent opacity={0.22} /></mesh></Canvas>; }

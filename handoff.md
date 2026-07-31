@@ -1,0 +1,62 @@
+# Letter Bingo Agent Handoff
+
+## Project Status
+- Status: COMPLETED
+- Current Owner: Codex
+- Last Updated: 2026-07-31
+- Current Phase: Final acceptance complete
+- Overall Completion: 100%
+
+## Current Task
+- Goal: Deliver a high-quality multilingual Letter Bingo web game.
+- Expected Output: Vite React TypeScript application with local audio, four themes, tests, screenshots, monitoring, and delivery documentation.
+- Started At: 2026-07-31
+
+## Completed Work
+- Delivered React, TypeScript, Vite, React Three Fiber, CSS Modules, Vitest, and Playwright application.
+- Implemented Chinese, English, and Japanese UI; uppercase, lowercase, and mixed modes; 3x3, 4x4, and 5x5 boards; manual and countdown-based automatic draws; pause, replay, fullscreen, Bingo detection, continue, restart, history, and remaining counts.
+- Copied and validated original A-Z female and male recordings without modifying source assets; new draws stop the prior letter recording before playing the next one.
+- Delivered four distinct themes with generated local WebP backgrounds, theme board treatments, ambient R3F scene, feedback sounds, and Bingo treatments.
+- Added a local Web Audio background-music loop, preference persistence, user-gesture startup behavior, and safe failure fallback when Web Audio is unavailable.
+- Added guarded ten-minute monitoring, watcher lock, agent-lock status reporting, stale-handoff takeover guidance, and monitor log output.
+- Converted `asset/audio/effects/bingo_mixed_adults.wav` with `ffmpeg -y -i "D:\AI\LetterBingo\asset\audio\effects\bingo_mixed_adults.wav" -c:a libvorbis -q:a 5 "D:\AI\LetterBingo\asset\audio\effects\bingo_mixed_adults.ogg"`; the original WAV remains unchanged.
+- Copied the verified Vorbis OGG and WAV fallback to `public/audio/effects/bingo_mixed_adults.ogg` and `public/audio/effects/bingo_mixed_adults.wav`, served as `/audio/effects/bingo_mixed_adults.ogg` and `/audio/effects/bingo_mixed_adults.wav`.
+- Added `src/features/audio/bingoCelebrationAudio.ts`: module-level OGG/WAV audio singletons, user-gesture preload on Start, OGG-first playback, WAV fallback on OGG playback failure, reset-before-play, volume normalization, and swallowed media-policy failures.
+- Added the persisted effects-volume control. The global sound switch gates all celebration playback and the selected volume applies to both letter and Bingo effects.
+- Wired the celebration to the first `false -> true` Bingo transition in `src/App.tsx`. A per-round lock is reset only by Start, so simultaneous lines, rendering, modal changes, pause/resume, and Continue cannot replay it; a new round can.
+
+## Files Changed
+- README.md, handoff.md, package.json, src/, public/audio/, tests/, scripts/, .prompts/, test-results/visual/
+
+## Important Decisions
+- Frontend-only; no backend, external CDN, network audio, or third-party media dependency.
+- Uppercase and lowercase share the same pronunciation recording.
+- Browser policy requires a fresh user gesture to begin Web Audio after a reload; the persisted music preference remains visible and the UI explains how to resume it.
+- Watcher records takeover guidance and never recursively launches agents.
+
+## Test Results
+- Build: PASS — `npm run build` (independently rerun in final acceptance).
+- Unit Tests: PASS — 11/11 Vitest.
+- Playwright: PASS — 14/14 with one worker, including BGM toggle/persistence, three-language controls, game flows, and desktop/mobile visual checks.
+- Visual Review: PASS — eight files in `test-results/visual/`: desktop/mobile for Orbital Command, Mecha Circuit, Crystal Garden, and Dream Atelier; no tested horizontal overflow, header overlap, clipping, or browser console/page errors.
+- Audio Validation: PASS — `npm run audio:validate`, female 26/26 and male 26/26.
+- Monitoring: PASS — `powershell -ExecutionPolicy Bypass -File scripts/agent-watch.ps1 -Once` records owner, handoff state, age, lock state, build artifact, and test-result state.
+
+## Bingo Celebration Audio Extension
+- Validation: `npm run bingo-audio:validate` passed. `ffprobe` verified the OGG is Vorbis (48 kHz stereo, 2.741354 seconds) and that the WAV fallback is decodable.
+- Source changes: `src/features/audio/bingoCelebrationAudio.ts`, `src/App.tsx`, `src/features/audio/webAudio.ts`, `src/i18n/translations.ts`, `tests/bingoCelebrationAudio.test.ts`, and `tests/bingoAudio.e2e.ts`.
+- Tests: unit coverage checks OGG preference, singleton reset, volume normalization, OGG playback fallback, and direct WAV selection. Playwright mocks `HTMLMediaElement.play` and confirms one play per round, no replay after Continue/pause/resume, replay after a new game, sound-off suppression, no audio 404, and no unsupported-media console errors.
+
+## Known Issues
+- Vite warns that the lazy-loaded R3F chunk exceeds its advisory size threshold; this is non-blocking and does not affect the verified build or game flows.
+- On browsers that block Web Audio after refresh, background music needs an explicit off/on gesture. The application degrades safely if Web Audio is unavailable.
+- Crystal Garden and Dream Atelier small header/status text could receive a later contrast polish; captured Chromium screenshots remain readable.
+
+## Blockers
+- None.
+
+## Next Agent Action
+- None. Project is accepted for delivery.
+
+## Handoff State
+- COMPLETED
