@@ -5,7 +5,7 @@ export const canMark = (
 ): boolean =>
   !paused &&
   current !== undefined &&
-  cell.toUpperCase() === current.toUpperCase();
+  cell === current;
 export const nextBoardDraw = (
   board: readonly string[],
   marked: ReadonlySet<number>,

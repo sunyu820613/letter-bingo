@@ -67,6 +67,8 @@
 ## Bingo Cinematic Celebration
 
 - A completed Bingo now locks the board and automatic draw, charges a concentrated golden glow on the final marked cell for 900 ms, then bursts into a full-screen rocket launch and localized BINGO treatment.
+- The cinematic now anchors every effect to the final marked cell: four golden corner beams gather into a fireball, the fireball bursts, and the rocket rises from that exact point. Low-motion and system reduced-motion settings skip directly to the static reveal.
+- Mixed-case boards now require an exact case match. `A` marks only `A`, while `a` marks only `a`.
 - The existing Bingo celebration audio begins exactly when the rocket/BINGO reveal starts. The existing one-per-round lock remains the only audio trigger, so opening the later dialog cannot replay it.
 - The reveal can be clicked to open the existing Bingo dialog immediately, or automatically opens it after five seconds. The cinematic layer is removed once the dialog appears, so it cannot block dialog controls.
 - Start, Continue, and Settings clear pending cinematic state; reduced-motion users retain the static gold treatment and readable rocket/BINGO state.

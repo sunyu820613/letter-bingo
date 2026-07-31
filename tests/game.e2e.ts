@@ -186,7 +186,7 @@ test("5x5 settings persist and voice can change", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Resume" })).toBeVisible();
 });
 
-test("mixed-case board matches the same letter regardless of case and visibly marks it", async ({
+test("mixed-case board marks only an exact-case letter and visibly marks it", async ({
   page,
 }) => {
   await page.goto("/");
@@ -198,7 +198,7 @@ test("mixed-case board matches the same letter regardless of case and visibly ma
   for (let attempt = 0; attempt < 52; attempt += 1) {
     await page.getByRole("button", { name: "Draw next" }).click();
     const current = await page.locator("aside strong").innerText();
-    const matchingIndex = await board.evaluateAll(
+    const oppositeCaseIndex = await board.evaluateAll(
       (cells, letter) =>
         cells.findIndex(
           (cell) =>
@@ -207,17 +207,17 @@ test("mixed-case board matches the same letter regardless of case and visibly ma
         ),
       current,
     );
-    if (matchingIndex < 0) continue;
+    if (oppositeCaseIndex < 0) continue;
 
-    const nonMatchingIndex = await board.evaluateAll(
+    const matchingIndex = await board.evaluateAll(
       (cells, letter) =>
         cells.findIndex(
-          (cell) => cell.textContent?.toUpperCase() !== letter.toUpperCase(),
+          (cell) => cell.textContent === letter,
         ),
       current,
     );
-    await board.nth(nonMatchingIndex).click();
-    await expect(board.nth(nonMatchingIndex)).toHaveAttribute(
+    await board.nth(oppositeCaseIndex).click();
+    await expect(board.nth(oppositeCaseIndex)).toHaveAttribute(
       "aria-pressed",
       "false",
     );

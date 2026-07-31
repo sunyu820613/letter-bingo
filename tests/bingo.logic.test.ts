@@ -30,9 +30,10 @@ describe("Bingo rules", () => {
     expect(hasBingo(new Set([0, 4, 8]), 3)).toBe(true);
     expect(hasBingo(new Set([0, 1, 3]), 3)).toBe(false);
   });
-  it("marks the same letter regardless of case and rejects paused input", () => {
-    expect(canMark("a", "A", false)).toBe(true);
-    expect(canMark("A", "a", false)).toBe(true);
+  it("marks only an exact-case letter and rejects paused input", () => {
+    expect(canMark("a", "A", false)).toBe(false);
+    expect(canMark("A", "a", false)).toBe(false);
+    expect(canMark("a", "a", false)).toBe(true);
     expect(canMark("a", "b", false)).toBe(false);
     expect(canMark("a", "A", true)).toBe(false);
   });

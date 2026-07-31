@@ -23,7 +23,8 @@ import styles from "./App.module.css";
 import themeStyles from "./Theme.module.css";
 
 type Theme = "orbital" | "mecha" | "crystal" | "dream";
-type VictoryPhase = "charge" | "reveal";
+type VictoryPhase = "charge" | "launch" | "reveal";
+type VictoryOrigin = { x: number; y: number };
 type Settings = {
   locale: Locale;
   theme: Theme;
@@ -155,6 +156,7 @@ export default function App() {
   const [victory, setVictory] = useState<
     { index: number; phase: VictoryPhase } | undefined
   >(undefined);
+  const [victoryOrigin, setVictoryOrigin] = useState<VictoryOrigin>();
   const [showBingoPage, setShowBingoPage] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const [easterEgg, setEasterEgg] = useState<EasterEggKind | undefined>(
@@ -166,6 +168,7 @@ export default function App() {
   const previousBingoRef = useRef(false);
   const celebrationLockedRef = useRef(false);
   const markedRef = useRef<Set<number>>(new Set());
+  const boardCellsRef = useRef(new Map<number, HTMLButtonElement>());
   const perfectStreakRef = useRef(0);
   const roundHadMistakeRef = useRef(false);
   const roundIdRef = useRef(0);
@@ -199,10 +202,33 @@ export default function App() {
   useEffect(() => {
     if (!victory || victory.phase !== "charge") return;
     const timer = window.setTimeout(
-      () => setVictory((current) => current && { ...current, phase: "reveal" }),
-      900,
+      () => setVictory((current) => current && { ...current, phase: "launch" }),
+      700,
     );
     return () => clearTimeout(timer);
+  }, [victory]);
+  useEffect(() => {
+    if (!victory || victory.phase !== "launch") return;
+    const timer = window.setTimeout(
+      () => setVictory((current) => current && { ...current, phase: "reveal" }),
+      360,
+    );
+    return () => clearTimeout(timer);
+  }, [victory]);
+  useEffect(() => {
+    if (!victory) return;
+    const updateVictoryOrigin = () => {
+      const cell = boardCellsRef.current.get(victory.index);
+      if (!cell) return;
+      const rect = cell.getBoundingClientRect();
+      setVictoryOrigin({
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      });
+    };
+    updateVictoryOrigin();
+    window.addEventListener("resize", updateVictoryOrigin);
+    return () => window.removeEventListener("resize", updateVictoryOrigin);
   }, [victory]);
   useEffect(() => {
     if (!victory || victory.phase !== "reveal") return;
@@ -264,6 +290,7 @@ export default function App() {
     settledRoundIdRef.current = -1;
     setEasterEgg(undefined);
     setVictory(undefined);
+    setVictoryOrigin(undefined);
     setShowBingoPage(false);
     const nextBoard = createBoard(settings.size, settings.mode);
     const firstLetter = shuffle(nextBoard)[0];
@@ -286,6 +313,7 @@ export default function App() {
   };
   const continueGame = () => {
     setVictory(undefined);
+    setVictoryOrigin(undefined);
     setShowBingoPage(false);
     setBingo(false);
     setPaused(false);
@@ -371,7 +399,21 @@ export default function App() {
     const won = hasBingo(next, settings.size);
     if (won) {
       settlePerfectRound();
-      setVictory({ index, phase: "charge" });
+      const cell = boardCellsRef.current.get(index);
+      if (cell) {
+        const rect = cell.getBoundingClientRect();
+        setVictoryOrigin({
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2,
+        });
+      }
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      setVictory({
+        index,
+        phase: settings.motion === "low" || reducedMotion ? "reveal" : "charge",
+      });
       return;
     }
     if (settings.sound)
@@ -579,6 +621,7 @@ export default function App() {
             perfectStreakRef.current = 0;
             setEasterEgg(undefined);
             setVictory(undefined);
+            setVictoryOrigin(undefined);
             setShowBingoPage(false);
             setPlaying(false);
           }}
@@ -624,6 +667,10 @@ export default function App() {
           {board.map((letter, index) => (
             <button
               key={`${letter}-${index}`}
+              ref={(element) => {
+                if (element) boardCellsRef.current.set(index, element);
+                else boardCellsRef.current.delete(index);
+              }}
               className={`${marked.has(index) ? styles.marked : ""} ${victory?.index === index ? styles.victoryCell : ""}`}
               data-victory-phase={victory?.index === index ? victory.phase : undefined}
               onClick={() => mark(index)}
@@ -640,16 +687,51 @@ export default function App() {
       </section>
       {victory && !showBingoPage && (
         <button
-          className={`${styles.victoryCinematic} ${styles[victory.phase]}`}
+          className={`${styles.victoryCinematic} ${styles[victory.phase]} ${victory.phase !== "charge" ? styles.rocketLaunched : ""}`}
           onClick={() => {
             if (victory.phase === "reveal") setShowBingoPage(true);
           }}
           aria-label={copy("bingoCelebration")}
-          disabled={victory.phase === "charge"}
+          disabled={victory.phase !== "reveal"}
           data-bingo-cinematic
           data-phase={victory.phase}
         >
-          <i className={styles.cinematicRocket} aria-hidden="true" />
+          {victoryOrigin && (
+            <div
+              className={styles.victoryOrigin}
+              style={
+                {
+                  "--victory-x": `${victoryOrigin.x}px`,
+                  "--victory-y": `${victoryOrigin.y}px`,
+                } as React.CSSProperties
+              }
+              aria-hidden="true"
+            >
+              {[
+                [0, 0],
+                [window.innerWidth, 0],
+                [0, window.innerHeight],
+                [window.innerWidth, window.innerHeight],
+              ].map(([x, y]) => {
+                const deltaX = x - victoryOrigin.x;
+                const deltaY = y - victoryOrigin.y;
+                return (
+                  <i
+                    key={`${x}-${y}`}
+                    className={styles.energyBeam}
+                    style={
+                      {
+                        "--beam-angle": `${Math.atan2(deltaY, deltaX)}rad`,
+                        "--beam-length": `${Math.hypot(deltaX, deltaY)}px`,
+                      } as React.CSSProperties
+                    }
+                  />
+                );
+              })}
+              <i className={styles.fireball} />
+              <i className={styles.cinematicRocket} />
+            </div>
+          )}
           <strong>{copy("bingo")}</strong>
           <span>{copy("bingoCelebration")}</span>
         </button>
