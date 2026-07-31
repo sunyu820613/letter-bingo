@@ -1,6 +1,7 @@
 # Letter Bingo Agent Handoff
 
 ## Project Status
+
 - Status: COMPLETED
 - Current Owner: Codex
 - Last Updated: 2026-07-31
@@ -8,13 +9,15 @@
 - Overall Completion: 100%
 
 ## Current Task
+
 - Goal: Deliver a high-quality multilingual Letter Bingo web game.
 - Expected Output: Vite React TypeScript application with local audio, four themes, tests, screenshots, monitoring, and delivery documentation.
 - Started At: 2026-07-31
 
 ## Completed Work
+
 - Delivered React, TypeScript, Vite, React Three Fiber, CSS Modules, Vitest, and Playwright application.
-- Implemented Chinese, English, and Japanese UI; uppercase, lowercase, and mixed modes; 3x3, 4x4, and 5x5 boards; manual and countdown-based automatic draws; pause, replay, fullscreen, Bingo detection, continue, restart, history, and remaining counts.
+- Implemented Chinese, English, and Japanese UI; uppercase, lowercase, and mixed modes; 3x3, 4x4, and 5x5 boards; manual and countdown-based automatic draws; pause, replay, fullscreen, Bingo detection, continue, restart, and history.
 - Copied and validated original A-Z female and male recordings without modifying source assets; new draws stop the prior letter recording before playing the next one.
 - Delivered four distinct themes with generated local WebP backgrounds, theme board treatments, ambient R3F scene, feedback sounds, and Bingo treatments.
 - Added a local Web Audio background-music loop, preference persistence, user-gesture startup behavior, and safe failure fallback when Web Audio is unavailable.
@@ -26,15 +29,18 @@
 - Wired the celebration to the first `false -> true` Bingo transition in `src/App.tsx`. A per-round lock is reset only by Start, so simultaneous lines, rendering, modal changes, pause/resume, and Continue cannot replay it; a new round can.
 
 ## Files Changed
+
 - README.md, handoff.md, package.json, src/, public/audio/, tests/, scripts/, .prompts/, test-results/visual/
 
 ## Important Decisions
+
 - Frontend-only; no backend, external CDN, network audio, or third-party media dependency.
 - Uppercase and lowercase share the same pronunciation recording.
 - Browser policy requires a fresh user gesture to begin Web Audio after a reload; the persisted music preference remains visible and the UI explains how to resume it.
 - Watcher records takeover guidance and never recursively launches agents.
 
 ## Test Results
+
 - Build: PASS — `npm run build` (independently rerun in final acceptance).
 - Unit Tests: PASS — 11/11 Vitest.
 - Playwright: PASS — 14/14 with one worker, including BGM toggle/persistence, three-language controls, game flows, and desktop/mobile visual checks.
@@ -43,28 +49,35 @@
 - Monitoring: PASS — `powershell -ExecutionPolicy Bypass -File scripts/agent-watch.ps1 -Once` records owner, handoff state, age, lock state, build artifact, and test-result state.
 
 ## Bingo Celebration Audio Extension
+
 - Validation: `npm run bingo-audio:validate` passed. `ffprobe` verified the OGG is Vorbis (48 kHz stereo, 2.741354 seconds) and that the WAV fallback is decodable.
 - Source changes: `src/features/audio/bingoCelebrationAudio.ts`, `src/App.tsx`, `src/features/audio/webAudio.ts`, `src/i18n/translations.ts`, `tests/bingoCelebrationAudio.test.ts`, and `tests/bingoAudio.e2e.ts`.
 - Tests: unit coverage checks OGG preference, singleton reset, volume normalization, OGG playback fallback, and direct WAV selection. Playwright mocks `HTMLMediaElement.play` and confirms one play per round, no replay after Continue/pause/resume, replay after a new game, sound-off suppression, no audio 404, and no unsupported-media console errors.
 
 ## Perfect-Streak Easter Eggs
+
 - Added three local CSS-only rewards: rocket launch, rising balloons, and a mole holding a localized `SPLENDID!` sign. No assets, network requests, dependencies, or extra audio are required.
 - A visible reward is selected randomly after three flawless Bingo rounds. Wrong unmarked-letter clicks reset the streak; already marked, paused, and modal interactions do not count as mistakes.
-- New games and Continue both create a fresh round boundary. Restarting after a completed Bingo preserves the streak; returning to Settings or abandoning a round clears it. Random selection avoids immediately repeating the prior reward.
+- Only a new game creates a fresh perfect-streak round. Restarting after a completed Bingo preserves the streak; Continue only closes the current Bingo dialog, while returning to Settings or abandoning a round clears the streak. Random selection avoids immediately repeating the prior reward.
+- Draw candidates now come only from unmarked board cells. A selected cell is removed from future candidates, while unselected cells remain eligible until Bingo; the obsolete remaining-count UI was removed.
 - Rewards render inside the existing Bingo dialog beneath the dialog content, remain non-interactive, use the active theme accent color, and respect low/high motion plus system reduced-motion behavior.
 - Added `src/features/bingo/EasterEgg.tsx`, `src/features/bingo/EasterEgg.module.css`, `src/features/bingo/easterEggLogic.ts`, and `tests/easterEgg.e2e.ts`; updated App state flow, translations, and Bingo logic tests.
 - Verification: `npm run build` passed, `npm run test` passed (16 tests), and `npx playwright test` passed (38 tests), including three flawless rounds and wrong-click streak reset.
 
 ## Known Issues
+
 - Vite warns that the lazy-loaded R3F chunk exceeds its advisory size threshold; this is non-blocking and does not affect the verified build or game flows.
 - On browsers that block Web Audio after refresh, background music needs an explicit off/on gesture. The application degrades safely if Web Audio is unavailable.
 - Crystal Garden and Dream Atelier small header/status text could receive a later contrast polish; captured Chromium screenshots remain readable.
 
 ## Blockers
+
 - None.
 
 ## Next Agent Action
+
 - None. Project is accepted for delivery.
 
 ## Handoff State
+
 - COMPLETED

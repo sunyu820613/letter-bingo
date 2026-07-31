@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { audioManifest, type Voice } from "./data/audioManifest";
 import { t, type Locale } from "./i18n/translations";
-import { canMark, nextDraw, remainingDraws } from "./features/bingo/game";
+import { canMark, nextBoardDraw } from "./features/bingo/game";
 import { EasterEgg } from "./features/bingo/EasterEgg";
 import {
   pickEasterEgg,
@@ -16,7 +16,6 @@ import {
 import {
   createBoard,
   hasBingo,
-  makePool,
   shuffle,
   type LetterMode,
 } from "./features/bingo/logic";
@@ -157,7 +156,6 @@ export default function App() {
     undefined,
   );
   const audio = useRef<HTMLAudioElement | null>(null);
-  const calledRef = useRef<string[]>([]);
   const currentRef = useRef<string | undefined>(undefined);
   const drawing = useRef(false);
   const previousBingoRef = useRef(false);
@@ -170,8 +168,6 @@ export default function App() {
   const lastEasterEggRef = useRef<EasterEggKind | undefined>(undefined);
   const copy = (key: Parameters<typeof t>[1]) => t(settings.locale, key);
   const drawn = history;
-  const pool = makePool(settings.mode);
-  const remaining = remainingDraws(pool, history, current);
   const theme = themes[settings.theme];
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     setSettings((previous) => ({ ...previous, [key]: value }));
@@ -225,10 +221,9 @@ export default function App() {
   const draw = () => {
     if (paused || bingo || drawing.current) return;
     drawing.current = true;
-    const letter = nextDraw(shuffle(pool), calledRef.current);
+    const letter = nextBoardDraw(board, markedRef.current, currentRef.current);
     if (letter) {
       const previousCurrent = currentRef.current;
-      calledRef.current = [...calledRef.current, letter];
       currentRef.current = letter;
       if (previousCurrent)
         setHistory((previous) => [...previous, previousCurrent]);
@@ -249,14 +244,14 @@ export default function App() {
     roundHadMistakeRef.current = false;
     settledRoundIdRef.current = -1;
     setEasterEgg(undefined);
-    const firstLetter = nextDraw(shuffle(pool), []);
-    calledRef.current = firstLetter ? [firstLetter] : [];
+    const nextBoard = createBoard(settings.size, settings.mode);
+    const firstLetter = shuffle(nextBoard)[0];
     currentRef.current = firstLetter;
     previousBingoRef.current = false;
     celebrationLockedRef.current = false;
     stopBingoCelebration();
     preloadBingoCelebration();
-    setBoard(createBoard(settings.size, settings.mode));
+    setBoard(nextBoard);
     setHistory([]);
     setCurrent(firstLetter);
     markedRef.current = new Set();
@@ -269,10 +264,6 @@ export default function App() {
       audioScene.feedback(settings.theme, settings.effectsVolume);
   };
   const continueGame = () => {
-    roundIdRef.current += 1;
-    roundHadMistakeRef.current = false;
-    settledRoundIdRef.current = -1;
-    setEasterEgg(undefined);
     setBingo(false);
     setPaused(false);
   };
@@ -300,7 +291,7 @@ export default function App() {
     previousBingoRef.current = bingo;
   }, [bingo, settings.sound, settings.effectsVolume]);
   useEffect(() => {
-    if (!playing || !settings.auto || paused || bingo || !remaining) {
+    if (!playing || !settings.auto || paused || bingo) {
       setCountdown(0);
       return;
     }
@@ -321,7 +312,6 @@ export default function App() {
     settings.interval,
     paused,
     bingo,
-    remaining,
     history,
     current,
   ]);
@@ -588,7 +578,7 @@ export default function App() {
             <button onClick={() => play(current)} disabled={!current}>
               {copy("replay")}
             </button>
-            <button onClick={draw} disabled={paused || bingo || !remaining}>
+            <button onClick={draw} disabled={paused || bingo}>
               {copy("draw")}
             </button>
             <button
@@ -618,9 +608,6 @@ export default function App() {
         <aside className={styles.history}>
           <span>{copy("history")}</span>
           <div>{drawn.length ? drawn.slice(-5).join(" / ") : "-"}</div>
-          <p>
-            {copy("remaining")} <b>{remaining}</b>
-          </p>
         </aside>
       </section>
       {bingo && (

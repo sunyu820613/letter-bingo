@@ -22,7 +22,6 @@ const values = {
     resume: "Resume",
     back: "Settings",
     history: "Drawn",
-    remaining: "Remaining",
     bingo: "BINGO",
     perfectReward: "Three flawless rounds, splendid!",
     splendid: "SPLENDID!",
@@ -71,7 +70,6 @@ const values = {
     resume: "\u7ee7\u7eed",
     back: "\u8fd4\u56de\u8bbe\u7f6e",
     history: "\u5df2\u62bd\u53d6",
-    remaining: "\u5269\u4f59",
     bingo: "\u5bbe\u679c",
     perfectReward:
       "\u8fde\u7eed\u4e09\u5c40\u5b8c\u7f8e\uff0c\u592a\u68d2\u4e86\uff01",
@@ -122,7 +120,6 @@ const values = {
     resume: "\u518d\u958b",
     back: "\u8a2d\u5b9a\u306b\u623b\u308b",
     history: "\u5f15\u3044\u305f\u6587\u5b57",
-    remaining: "\u306e\u3053\u308a",
     bingo: "\u30d3\u30f3\u30b4",
     perfectReward:
       "3\u30b2\u30fc\u30e0\u9023\u7d9a\u30d1\u30fc\u30d5\u30a7\u30af\u30c8\uff01",

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createBoard, hasBingo, makePool } from "../src/features/bingo/logic";
 import { LETTERS, audioManifest } from "../src/data/audioManifest";
 import { t, type TranslationKey } from "../src/i18n/translations";
-import { canMark, nextDraw, remainingDraws } from "../src/features/bingo/game";
+import { canMark, nextBoardDraw } from "../src/features/bingo/game";
 import {
   EASTER_EGGS,
   pickEasterEgg,
@@ -36,16 +36,14 @@ describe("Bingo rules", () => {
     expect(canMark("a", "b", false)).toBe(false);
     expect(canMark("a", "A", true)).toBe(false);
   });
-  it("draws only undrawn letters and resets with a fresh board", () => {
-    expect(nextDraw(["A", "B"], ["A"])).toBe("B");
-    expect(nextDraw(["A", "B"], ["A", "B"])).toBeUndefined();
-    expect(nextDraw(["A"], ["A"])).toBeUndefined();
+  it("creates a fresh board for a new game", () => {
     expect(createBoard(3, "upper")).not.toEqual(createBoard(3, "upper"));
   });
-  it("keeps the current letter out of history while counting it as called", () => {
-    expect(remainingDraws(["A", "B", "C"], [], "A")).toBe(2);
-    expect(remainingDraws(["A", "B", "C"], ["A"], "B")).toBe(1);
-    expect(remainingDraws(["A", "B", "C"], ["A", "B"], "C")).toBe(0);
+  it("draws only unmarked board letters and avoids the current letter", () => {
+    const board = ["A", "b", "C"];
+    expect(nextBoardDraw(board, new Set([0]), "b", () => 0)).toBe("C");
+    expect(nextBoardDraw(board, new Set([0, 1]), "C", () => 0)).toBe("C");
+    expect(nextBoardDraw(board, new Set([0, 1, 2]), "C")).toBeUndefined();
   });
 });
 describe("data integrity", () => {
@@ -68,7 +66,6 @@ describe("data integrity", () => {
       "replay",
       "draw",
       "history",
-      "remaining",
       "bingo",
       "fullscreen",
     ];

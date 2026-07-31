@@ -47,7 +47,7 @@ test("motion intensity applies visibly distinct letter and ambient effects", asy
     .toContain("ambient-drift");
 });
 
-test("starting a game shows the first letter before it enters history", async ({
+test("starting a game shows the first board letter before it enters history", async ({
   page,
 }) => {
   await page.goto("/");
@@ -57,10 +57,10 @@ test("starting a game shows the first letter before it enters history", async ({
   await expect(page.getByText("Drawn").locator("..").locator("div")).toHaveText(
     "-",
   );
-  await expect(page.getByText("Remaining").locator("..")).toContainText("25");
+  await expect(page.getByText("Remaining")).toHaveCount(0);
 });
 
-test("the next draw moves the previous current letter into history without repeats", async ({
+test("the next draw moves the previous current letter into history", async ({
   page,
 }) => {
   await page.goto("/");
@@ -72,7 +72,6 @@ test("the next draw moves the previous current letter into history without repea
     first,
   );
   await expect(page.locator("aside strong")).not.toHaveText(first);
-  await expect(page.getByText("Remaining").locator("..")).toContainText("24");
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(page.getByRole("button", { name: "Draw next" })).toBeDisabled();
   await expect(page.getByText("Drawn").locator("..").locator("div")).toHaveText(
@@ -119,7 +118,9 @@ test("pausing automatic mode preserves the current letter until it is resumed", 
   );
 });
 
-test("rapid consecutive draws never repeat a letter", async ({ page }) => {
+test("rapid consecutive draw requests coalesce into one draw", async ({
+  page,
+}) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Start game" }).click();
 
@@ -132,6 +133,35 @@ test("rapid consecutive draws never repeat a letter", async ({ page }) => {
   ).split(" / ");
   expect(drawn).toHaveLength(1);
   expect(new Set(drawn).size).toBe(drawn.length);
+});
+
+test("every drawn letter remains selectable until Bingo", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Board size").selectOption("3");
+  await page.getByRole("button", { name: "Start game" }).click();
+  const board = page.locator('[aria-label="Bingo board"] button');
+
+  for (let step = 0; step < 9; step += 1) {
+    const current = await page.locator("aside strong").innerText();
+    const matchingIndex = await board.evaluateAll(
+      (cells, letter) =>
+        cells.findIndex(
+          (cell) =>
+            cell.getAttribute("aria-pressed") === "false" &&
+            cell.textContent?.toUpperCase() === letter.toUpperCase(),
+        ),
+      current,
+    );
+    expect(matchingIndex).toBeGreaterThanOrEqual(0);
+    await board.nth(matchingIndex).click();
+    if (await page.getByRole("dialog").count()) return;
+    await expect(page.getByRole("button", { name: "Draw next" })).toBeEnabled();
+    await page.getByRole("button", { name: "Draw next" }).click();
+  }
+
+  throw new Error(
+    "Bingo should complete before selectable board candidates run out",
+  );
 });
 
 test("5x5 settings persist and voice can change", async ({ page }) => {
