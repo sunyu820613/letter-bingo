@@ -197,6 +197,7 @@ test("mixed-case board marks only an exact-case letter and visibly marks it", as
       "aria-pressed",
       "false",
     );
+    await expect(board.nth(oppositeCaseIndex)).toHaveClass(/mistake/);
     const background = await board
       .nth(matchingIndex)
       .evaluate((cell) => getComputedStyle(cell).backgroundColor);

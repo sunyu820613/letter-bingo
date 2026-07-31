@@ -145,6 +145,7 @@ export default function App() {
   const [history, setHistory] = useState<string[]>([]);
   const [current, setCurrent] = useState<string | undefined>(undefined);
   const [marked, setMarked] = useState<Set<number>>(new Set());
+  const [mistakeIndex, setMistakeIndex] = useState<number>();
   const [bingo, setBingo] = useState(false);
   const [victory, setVictory] = useState<
     { index: number; phase: VictoryPhase } | undefined
@@ -193,6 +194,11 @@ export default function App() {
     const timer = window.setTimeout(() => setEasterEgg(undefined), 4600);
     return () => clearTimeout(timer);
   }, [easterEgg]);
+  useEffect(() => {
+    if (mistakeIndex === undefined) return;
+    const timer = window.setTimeout(() => setMistakeIndex(undefined), 620);
+    return () => clearTimeout(timer);
+  }, [mistakeIndex]);
   useEffect(() => {
     if (!victory || victory.phase !== "charge") return;
     const timer = window.setTimeout(
@@ -296,6 +302,7 @@ export default function App() {
     setBoard(nextBoard);
     setHistory([]);
     setCurrent(firstLetter);
+    setMistakeIndex(undefined);
     markedRef.current = new Set();
     celebratedLinesRef.current = new Set();
     setMarked(markedRef.current);
@@ -310,6 +317,7 @@ export default function App() {
     setVictory(undefined);
     setVictoryOrigin(undefined);
     setShowBingoPage(false);
+    setMistakeIndex(undefined);
     setBingo(false);
     setPaused(false);
   };
@@ -395,6 +403,7 @@ export default function App() {
     if (paused || bingo || victory || markedRef.current.has(index)) return;
     if (!canMark(board[index], current, false)) {
       roundHadMistakeRef.current = true;
+      setMistakeIndex(index);
       return;
     }
     const next = new Set(markedRef.current);
@@ -656,7 +665,7 @@ export default function App() {
                 if (element) boardCellsRef.current.set(index, element);
                 else boardCellsRef.current.delete(index);
               }}
-              className={`${marked.has(index) ? styles.marked : ""} ${victory?.index === index ? styles.victoryCell : ""}`}
+              className={`${marked.has(index) ? styles.marked : ""} ${victory?.index === index ? styles.victoryCell : ""} ${mistakeIndex === index ? styles.mistake : ""}`}
               data-victory-phase={victory?.index === index ? victory.phase : undefined}
               onClick={() => mark(index)}
               aria-pressed={marked.has(index)}
