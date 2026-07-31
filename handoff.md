@@ -83,6 +83,7 @@
 - Rewards now render above the dialog copy and retain a visible end state. The Easter-egg E2E covers a wrong first Bingo followed by three flawless Bingos, which must produce a reward on the fourth Bingo.
 - The reward now includes an explicit visible `SPLENDID!` banner in addition to its rocket, balloon, or mole scene. Independent Playwright execution verified all three Easter-egg flows after this visibility change.
 - A dedicated Playwright flow verifies three different row Bingos on one board through the cinematic-click then Continue path; the third line produces a reward, confirming that clicking the rocket/Bingo reveal does not affect streak counting.
+- The Bingo dialog now exposes the localized flawless-streak counter and emits `[LetterBingo]` console diagnostics for increments, wrong-pick resets, and the selected reward. This makes a live failed reward report directly diagnosable from the browser console.
 
 ## Known Issues
 

@@ -99,6 +99,7 @@ describe("data integrity", () => {
         "backgroundMusic",
         "musicUnavailable",
         "continueGame",
+        "streak",
         "boardLabel",
         "perfectReward",
         "splendid",

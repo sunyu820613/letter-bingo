@@ -156,6 +156,7 @@ export default function App() {
   const [easterEgg, setEasterEgg] = useState<EasterEggKind | undefined>(
     undefined,
   );
+  const [perfectStreak, setPerfectStreak] = useState(0);
   const audio = useRef<HTMLAudioElement | null>(null);
   const currentRef = useRef<string | undefined>(undefined);
   const drawing = useRef(false);
@@ -280,7 +281,10 @@ export default function App() {
     });
   };
   const start = () => {
-    if (!bingo) perfectStreakRef.current = 0;
+    if (!bingo) {
+      perfectStreakRef.current = 0;
+      setPerfectStreak(0);
+    }
     roundHadMistakeRef.current = false;
     setEasterEgg(undefined);
     setVictory(undefined);
@@ -321,6 +325,7 @@ export default function App() {
     audio.current?.pause();
     stopBingoCelebration();
     perfectStreakRef.current = 0;
+    setPerfectStreak(0);
     setEasterEgg(undefined);
     setVictory(undefined);
     setVictoryOrigin(undefined);
@@ -330,13 +335,20 @@ export default function App() {
   const settlePerfectRound = () => {
     if (roundHadMistakeRef.current) {
       perfectStreakRef.current = 0;
+      setPerfectStreak(0);
+      console.info("[LetterBingo] flawless Bingo streak reset after a wrong pick");
       return;
     }
     perfectStreakRef.current += 1;
+    setPerfectStreak(perfectStreakRef.current);
+    console.info(
+      `[LetterBingo] flawless Bingo streak ${perfectStreakRef.current}/3`,
+    );
     if (perfectStreakRef.current < 3) return;
     perfectStreakRef.current = 0;
     const nextEgg = pickEasterEgg(lastEasterEggRef.current);
     lastEasterEggRef.current = nextEgg;
+    console.info(`[LetterBingo] Easter egg triggered: ${nextEgg}`);
     setEasterEgg(nextEgg);
   };
   useEffect(() => {
@@ -737,6 +749,9 @@ export default function App() {
           )}
           <span>{copy("bingo")}</span>
           <h2>{copy("bingo")}</h2>
+          <p className={styles.streak} data-perfect-streak={perfectStreak}>
+            {copy("streak")} {perfectStreak} / 3
+          </p>
           <div>
             <button className={styles.secondary} onClick={continueGame}>
               {copy("continueGame")}
