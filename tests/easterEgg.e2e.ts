@@ -29,6 +29,31 @@ const startPerfectRound = async (page: Page) => {
   await completeFirstRow(page);
 };
 
+const completeRow = async (page: Page, row: number) => {
+  const board = page.locator('[aria-label="Bingo board"] button');
+  const targets = await board.evaluateAll((cells, targetRow) =>
+    cells
+      .slice(targetRow * 3, targetRow * 3 + 3)
+      .map((cell) => cell.textContent),
+    row,
+  );
+
+  for (let attempt = 0; attempt < 26; attempt += 1) {
+    const current = await page.locator("aside strong").innerText();
+    const index = targets.indexOf(current);
+    if (index >= 0) await board.nth(row * 3 + index).click();
+    const cinematic = page.locator("[data-bingo-cinematic]");
+    if (await cinematic.count()) {
+      await expect(cinematic).toHaveAttribute("data-phase", "reveal");
+      await cinematic.click();
+      return;
+    }
+    await page.getByRole("button", { name: "Draw next" }).click();
+  }
+
+  throw new Error(`Could not complete Bingo row ${row}`);
+};
+
 test("Bingo dialog returns to settings through the game settings cleanup", async ({
   page,
 }) => {
@@ -67,6 +92,25 @@ test("three flawless new games show one random Easter egg", async ({
     "data-locale",
     "en",
   );
+});
+
+test("three flawless new lines after Continue show one random Easter egg", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Board size").selectOption("3");
+  await page.getByRole("button", { name: "Start game" }).click();
+
+  await completeRow(page, 0);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Continue game" }).click();
+
+  await completeRow(page, 1);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Continue game" }).click();
+
+  await completeRow(page, 2);
+  await expect(page.locator("[data-easter-egg]")).toHaveCount(1);
 });
 
 test("a wrong click resets the streak before three later flawless Bingos", async ({ page }) => {
