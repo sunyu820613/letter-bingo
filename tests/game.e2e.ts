@@ -154,7 +154,12 @@ test("every drawn letter remains selectable until Bingo", async ({ page }) => {
     );
     expect(matchingIndex).toBeGreaterThanOrEqual(0);
     await board.nth(matchingIndex).click();
-    if (await page.getByRole("dialog").count()) return;
+    const cinematic = page.locator("[data-bingo-cinematic]");
+    if (await cinematic.count()) {
+      await expect(cinematic).toHaveAttribute("data-phase", "reveal");
+      await cinematic.click();
+      return;
+    }
     await expect(page.getByRole("button", { name: "Draw next" })).toBeEnabled();
     await page.getByRole("button", { name: "Draw next" }).click();
   }
@@ -309,7 +314,15 @@ test("pause blocks marking, bingo stops drawing, and continue resumes the game",
     } else if (await matching.count()) {
       await matching.first().click();
     }
-    if (await page.getByRole("dialog").count()) break;
+    const cinematic = page.locator("[data-bingo-cinematic]");
+    if (await cinematic.count()) {
+      await expect(cinematic).toHaveAttribute("data-phase", "reveal");
+      await expect(
+        page.getByRole("button", { name: "Draw next" }),
+      ).toBeDisabled();
+      await cinematic.click();
+      break;
+    }
   }
 
   expect(markedWhilePaused).toBe(true);

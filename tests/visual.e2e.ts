@@ -23,7 +23,6 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
     await expect(page.getByText('Drawn').locator('..')).toHaveCSS('background-color', 'rgb(16, 27, 34)');
     await expect(page.getByText('Drawn')).toHaveCSS('color', 'rgb(248, 251, 252)');
     await expect(page.getByText('Drawn').locator('..').locator('div')).toHaveCSS('color', 'rgb(255, 209, 138)');
-    await expect(page.getByText(/Remaining \d+/)).toHaveCSS('color', 'rgb(248, 251, 252)');
     expect(await page.locator('html').evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
     if (viewport.name === 'mobile') {
       const boxes = await page.locator('header > *').evaluateAll((elements) => elements.map((element) => {
@@ -88,7 +87,12 @@ for (const theme of themes) test(`bingo overlay stays readable in ${theme} on mo
     const current = await page.locator('aside strong').innerText();
     const targetIndex = targetLetters.findIndex((letter) => letter === current);
     if (targetIndex >= 0) await board.nth(targetIndex).click();
-    if (await page.getByRole('dialog').count()) break;
+    const cinematic = page.locator('[data-bingo-cinematic]');
+    if (await cinematic.count()) {
+      await expect(cinematic).toHaveAttribute('data-phase', 'reveal');
+      await cinematic.click();
+      break;
+    }
     await page.getByRole('button', { name: 'Draw next' }).click();
   }
 

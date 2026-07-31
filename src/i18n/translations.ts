@@ -23,6 +23,7 @@ const values = {
     back: "Settings",
     history: "Drawn",
     bingo: "BINGO",
+    bingoCelebration: "Bingo celebration",
     perfectReward: "Three flawless rounds, splendid!",
     splendid: "SPLENDID!",
     restart: "Play again",
@@ -71,6 +72,7 @@ const values = {
     back: "\u8fd4\u56de\u8bbe\u7f6e",
     history: "\u5df2\u62bd\u53d6",
     bingo: "\u5bbe\u679c",
+    bingoCelebration: "\u5bbe\u679c\u5e86\u795d",
     perfectReward:
       "\u8fde\u7eed\u4e09\u5c40\u5b8c\u7f8e\uff0c\u592a\u68d2\u4e86\uff01",
     splendid: "\u592a\u68d2\u4e86\uff01",
@@ -121,6 +123,7 @@ const values = {
     back: "\u8a2d\u5b9a\u306b\u623b\u308b",
     history: "\u5f15\u3044\u305f\u6587\u5b57",
     bingo: "\u30d3\u30f3\u30b4",
+    bingoCelebration: "\u30d3\u30f3\u30b4\u306e\u304a\u795d\u3044",
     perfectReward:
       "3\u30b2\u30fc\u30e0\u9023\u7d9a\u30d1\u30fc\u30d5\u30a7\u30af\u30c8\uff01",
     splendid: "\u3059\u3070\u3089\u3057\u3044\uff01",

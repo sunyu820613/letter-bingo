@@ -64,6 +64,14 @@
 - Added `src/features/bingo/EasterEgg.tsx`, `src/features/bingo/EasterEgg.module.css`, `src/features/bingo/easterEggLogic.ts`, and `tests/easterEgg.e2e.ts`; updated App state flow, translations, and Bingo logic tests.
 - Verification: `npm run build` passed, `npm run test` passed (16 tests), and `npx playwright test` passed (38 tests), including three flawless rounds and wrong-click streak reset.
 
+## Bingo Cinematic Celebration
+
+- A completed Bingo now locks the board and automatic draw, charges a concentrated golden glow on the final marked cell for 900 ms, then bursts into a full-screen rocket launch and localized BINGO treatment.
+- The existing Bingo celebration audio begins exactly when the rocket/BINGO reveal starts. The existing one-per-round lock remains the only audio trigger, so opening the later dialog cannot replay it.
+- The reveal can be clicked to open the existing Bingo dialog immediately, or automatically opens it after five seconds. The cinematic layer is removed once the dialog appears, so it cannot block dialog controls.
+- Start, Continue, and Settings clear pending cinematic state; reduced-motion users retain the static gold treatment and readable rocket/BINGO state.
+- Verification: `npm run build` and `npm run test` passed (16 tests). `tests/bingoAudio.e2e.ts` passed (2 tests), including five-second automatic dialog transition, one audio play per round, sound-off suppression, and a new round replay. `tests/easterEgg.e2e.ts` and `tests/game.e2e.ts` passed (14 tests), including animation lock, pause, and perfect-streak regressions. The four mobile theme dialog-readability checks passed; the broad visual suite still has a non-product test-server disconnect after its first ten checks, and should be rerun in a stable local test-server session.
+
 ## Known Issues
 
 - Vite warns that the lazy-loaded R3F chunk exceeds its advisory size threshold; this is non-blocking and does not affect the verified build or game flows.

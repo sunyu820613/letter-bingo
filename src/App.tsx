@@ -23,6 +23,7 @@ import styles from "./App.module.css";
 import themeStyles from "./Theme.module.css";
 
 type Theme = "orbital" | "mecha" | "crystal" | "dream";
+type VictoryPhase = "charge" | "reveal";
 type Settings = {
   locale: Locale;
   theme: Theme;
@@ -151,6 +152,10 @@ export default function App() {
   const [current, setCurrent] = useState<string | undefined>(undefined);
   const [marked, setMarked] = useState<Set<number>>(new Set());
   const [bingo, setBingo] = useState(false);
+  const [victory, setVictory] = useState<
+    { index: number; phase: VictoryPhase } | undefined
+  >(undefined);
+  const [showBingoPage, setShowBingoPage] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const [easterEgg, setEasterEgg] = useState<EasterEggKind | undefined>(
     undefined,
@@ -192,6 +197,20 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [easterEgg]);
   useEffect(() => {
+    if (!victory || victory.phase !== "charge") return;
+    const timer = window.setTimeout(
+      () => setVictory((current) => current && { ...current, phase: "reveal" }),
+      900,
+    );
+    return () => clearTimeout(timer);
+  }, [victory]);
+  useEffect(() => {
+    if (!victory || victory.phase !== "reveal") return;
+    setBingo(true);
+    const timer = window.setTimeout(() => setShowBingoPage(true), 5000);
+    return () => clearTimeout(timer);
+  }, [victory]);
+  useEffect(() => {
     let active = true;
     setBackground("");
     images[settings.theme]().then(({ default: source }) => {
@@ -219,7 +238,7 @@ export default function App() {
     audio.current.play().catch(() => undefined);
   };
   const draw = () => {
-    if (paused || bingo || drawing.current) return;
+    if (paused || bingo || victory || drawing.current) return;
     drawing.current = true;
     const letter = nextBoardDraw(board, markedRef.current, currentRef.current);
     if (letter) {
@@ -244,6 +263,8 @@ export default function App() {
     roundHadMistakeRef.current = false;
     settledRoundIdRef.current = -1;
     setEasterEgg(undefined);
+    setVictory(undefined);
+    setShowBingoPage(false);
     const nextBoard = createBoard(settings.size, settings.mode);
     const firstLetter = shuffle(nextBoard)[0];
     currentRef.current = firstLetter;
@@ -264,6 +285,8 @@ export default function App() {
       audioScene.feedback(settings.theme, settings.effectsVolume);
   };
   const continueGame = () => {
+    setVictory(undefined);
+    setShowBingoPage(false);
     setBingo(false);
     setPaused(false);
   };
@@ -291,7 +314,7 @@ export default function App() {
     previousBingoRef.current = bingo;
   }, [bingo, settings.sound, settings.effectsVolume]);
   useEffect(() => {
-    if (!playing || !settings.auto || paused || bingo) {
+    if (!playing || !settings.auto || paused || bingo || victory) {
       setCountdown(0);
       return;
     }
@@ -312,6 +335,7 @@ export default function App() {
     settings.interval,
     paused,
     bingo,
+    victory,
     history,
     current,
   ]);
@@ -335,7 +359,7 @@ export default function App() {
     return () => input.removeEventListener("click", onClick, true);
   }, [settings.locale, settings.backgroundMusic, settings.theme]);
   const mark = (index: number) => {
-    if (paused || bingo || markedRef.current.has(index)) return;
+    if (paused || bingo || victory || markedRef.current.has(index)) return;
     if (!canMark(board[index], current, false)) {
       roundHadMistakeRef.current = true;
       return;
@@ -347,7 +371,7 @@ export default function App() {
     const won = hasBingo(next, settings.size);
     if (won) {
       settlePerfectRound();
-      setBingo(true);
+      setVictory({ index, phase: "charge" });
       return;
     }
     if (settings.sound)
@@ -551,8 +575,11 @@ export default function App() {
           className={styles.textButton}
           onClick={() => {
             audio.current?.pause();
+            stopBingoCelebration();
             perfectStreakRef.current = 0;
             setEasterEgg(undefined);
+            setVictory(undefined);
+            setShowBingoPage(false);
             setPlaying(false);
           }}
         >
@@ -578,12 +605,12 @@ export default function App() {
             <button onClick={() => play(current)} disabled={!current}>
               {copy("replay")}
             </button>
-            <button onClick={draw} disabled={paused || bingo}>
+            <button onClick={draw} disabled={paused || bingo || Boolean(victory)}>
               {copy("draw")}
             </button>
             <button
               onClick={() => setPaused((value) => !value)}
-              disabled={bingo}
+              disabled={bingo || Boolean(victory)}
             >
               {paused ? copy("resume") : copy("pause")}
             </button>
@@ -597,7 +624,8 @@ export default function App() {
           {board.map((letter, index) => (
             <button
               key={`${letter}-${index}`}
-              className={marked.has(index) ? styles.marked : ""}
+              className={`${marked.has(index) ? styles.marked : ""} ${victory?.index === index ? styles.victoryCell : ""}`}
+              data-victory-phase={victory?.index === index ? victory.phase : undefined}
               onClick={() => mark(index)}
               aria-pressed={marked.has(index)}
             >
@@ -610,7 +638,23 @@ export default function App() {
           <div>{drawn.length ? drawn.slice(-5).join(" / ") : "-"}</div>
         </aside>
       </section>
-      {bingo && (
+      {victory && !showBingoPage && (
+        <button
+          className={`${styles.victoryCinematic} ${styles[victory.phase]}`}
+          onClick={() => {
+            if (victory.phase === "reveal") setShowBingoPage(true);
+          }}
+          aria-label={copy("bingoCelebration")}
+          disabled={victory.phase === "charge"}
+          data-bingo-cinematic
+          data-phase={victory.phase}
+        >
+          <i className={styles.cinematicRocket} aria-hidden="true" />
+          <strong>{copy("bingo")}</strong>
+          <span>{copy("bingoCelebration")}</span>
+        </button>
+      )}
+      {bingo && showBingoPage && (
         <div className={styles.bingo} role="dialog" aria-modal="true">
           {easterEgg && (
             <EasterEgg

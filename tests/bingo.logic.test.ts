@@ -67,6 +67,7 @@ describe("data integrity", () => {
       "draw",
       "history",
       "bingo",
+      "bingoCelebration",
       "fullscreen",
     ];
     for (const locale of ["en", "zh", "ja"] as const)

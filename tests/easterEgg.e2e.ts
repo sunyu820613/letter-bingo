@@ -12,7 +12,12 @@ const completeFirstRow = async (page: Page) => {
     ).toUpperCase();
     const index = targets.indexOf(current);
     if (index >= 0) await board.nth(index).click();
-    if (await page.getByRole("dialog").count()) return;
+    const cinematic = page.locator("[data-bingo-cinematic]");
+    if (await cinematic.count()) {
+      await expect(cinematic).toHaveAttribute("data-phase", "reveal");
+      await cinematic.click();
+      return;
+    }
     await page.getByRole("button", { name: "Draw next" }).click();
   }
 

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const completeFirstRow = async (page: Page) => {
+const completeFirstRow = async (page: Page, openDialog = true) => {
   const board = page.locator('[aria-label="Bingo board"] button');
   const targets = await board.evaluateAll((cells) =>
     cells.slice(0, 3).map((cell) => cell.textContent?.toUpperCase()),
@@ -12,7 +12,12 @@ const completeFirstRow = async (page: Page) => {
     ).toUpperCase();
     const index = targets.indexOf(current);
     if (index >= 0) await board.nth(index).click();
-    if (await page.getByRole("dialog").count()) return;
+    const cinematic = page.locator("[data-bingo-cinematic]");
+    if (await cinematic.count()) {
+      await expect(cinematic).toHaveAttribute("data-phase", "reveal");
+      if (openDialog) await cinematic.click();
+      return;
+    }
     await page.getByRole("button", { name: "Draw next" }).click();
   }
 
@@ -48,8 +53,14 @@ test("Bingo celebration plays once per round and is ready for the next round", a
   await page.goto("/");
   await page.getByLabel("Board size").selectOption("3");
   await page.getByRole("button", { name: "Start game" }).click();
-  await completeFirstRow(page);
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await completeFirstRow(page, false);
+  const cinematic = page.locator("[data-bingo-cinematic]");
+  await expect(cinematic).toHaveAttribute("data-phase", "reveal");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect
+    .poll(() => page.evaluate(() => window.__bingoCelebrationPlayCalls))
+    .toBe(1);
+  await expect(page.getByRole("dialog")).toBeVisible({ timeout: 7000 });
   await expect
     .poll(() => page.evaluate(() => window.__bingoCelebrationPlayCalls))
     .toBe(1);
