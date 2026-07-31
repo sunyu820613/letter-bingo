@@ -208,7 +208,7 @@
   }
   100% {
     opacity: 1;
-    transform: translate3d(42vw, -38vh, 0) rotate(-37deg) scale(1.02);
+    transform: translate3d(3vw, -62vh, 0) rotate(-37deg) scale(1.02);
   }
 }
 @keyframes balloon-rise {
