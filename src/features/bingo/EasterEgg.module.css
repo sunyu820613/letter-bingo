@@ -13,6 +13,17 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.rewardMessage {
+  position: absolute;
+  inset: 10% 0 auto;
+  margin: auto;
+  color: #fff8d8;
+  font-size: clamp(28px, 5vw, 64px);
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 3px 0 #07141a, 0 0 24px var(--accent);
+}
 .rocketScene,
 .balloonScene,
 .moleScene {

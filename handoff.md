@@ -81,6 +81,7 @@
 - Perfect-streak rewards now count each newly completed Bingo after Continue as a fresh no-error segment. Three successive new Bingos without a wrong click trigger one random local reward; Restart preserves an in-progress streak, while a new game from Settings resets it.
 - Reward visibility timing begins only after the Bingo dialog is displayed, preventing the 4.6-second reward duration from expiring during the preceding cinematic and five-second dialog delay.
 - Rewards now render above the dialog copy and retain a visible end state. The Easter-egg E2E covers a wrong first Bingo followed by three flawless Bingos, which must produce a reward on the fourth Bingo.
+- The reward now includes an explicit visible `SPLENDID!` banner in addition to its rocket, balloon, or mole scene. Independent Playwright execution verified all three Easter-egg flows after this visibility change.
 
 ## Known Issues
 

@@ -19,6 +19,7 @@ export const EasterEgg = ({ kind, locale, motion, message, sign }: Props) => (
     data-locale={locale}
   >
     <span className={styles.announce}>{message}</span>
+    <strong className={styles.rewardMessage}>{sign}</strong>
     {kind === "rocket" && (
       <div className={styles.rocketScene} aria-hidden="true">
         <i className={styles.rocketBody} />
