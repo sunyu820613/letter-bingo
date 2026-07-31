@@ -77,6 +77,7 @@
 - Letter matching is exact-case (`A` only matches `A`; `a` only matches `a`). The user-facing animation-intensity selector and stored preference were removed; the game now consistently uses the high-motion treatment while retaining the system reduced-motion fallback.
 - Bingo celebration is now keyed to completed line identifiers. Continue leaves prior marks and their acknowledged lines intact, so an existing line cannot replay Bingo; only a newly completed row, column, or diagonal can trigger the next celebration.
 - An incorrect unmarked-cell click now gives a 620 ms high-contrast red flash and subtle rebound without marking the cell. The strict mixed-case browser assertion also verifies that the wrong-case cell remains unselected while showing this feedback.
+- Continue now re-arms only the Bingo celebration audio lock. Since completed lines remain acknowledged, a prior line cannot replay, while a genuinely new later Bingo line plays its own celebration audio.
 
 ## Known Issues
 

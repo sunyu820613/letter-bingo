@@ -317,6 +317,7 @@ export default function App() {
     setVictory(undefined);
     setVictoryOrigin(undefined);
     setShowBingoPage(false);
+    celebrationLockedRef.current = false;
     setMistakeIndex(undefined);
     setBingo(false);
     setPaused(false);
