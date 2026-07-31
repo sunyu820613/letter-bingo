@@ -32,10 +32,10 @@
   pointer-events: none;
 }
 .rocketScene {
-  inset: 47% auto auto 50%;
+  inset: 50% auto auto 0;
   inline-size: 94px;
   block-size: 138px;
-  transform: translate(-50%, -50%) rotate(-6deg);
+  transform: translate(-140%, -50%) rotate(90deg);
 }
 .rocketBody {
   position: absolute;
@@ -71,7 +71,7 @@
   filter: drop-shadow(0 0 10px #ffd18a);
 }
 .balloonScene {
-  inset: 50% auto auto 50%;
+  inset: 34% auto auto 50%;
   inline-size: 180px;
   block-size: 290px;
   transform: translate(-50%, -50%);
@@ -199,14 +199,14 @@
 @keyframes rocket-flight {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) rotate(-6deg) scale(0.72);
+    transform: translate(-140%, -50%) rotate(90deg) scale(0.72);
   }
   18% {
     opacity: 1;
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -30vh) rotate(-6deg) scale(1.02);
+    transform: translate(calc(100vw + 140px), -50%) rotate(90deg) scale(1.02);
   }
 }
 @keyframes balloon-rise {
@@ -219,7 +219,7 @@
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -38vh) rotate(5deg);
+    transform: translate(-50%, -70vh) rotate(5deg);
   }
 }
 @keyframes mole-pop {
@@ -257,7 +257,7 @@
 }
 @media (max-width: 760px) {
   .rocketScene {
-    transform: translate(-50%, -50%) scale(0.72) rotate(-6deg);
+    transform: translate(-140%, -50%) scale(0.72) rotate(90deg);
   }
   .balloonScene {
     transform: translate(-50%, -50%) scale(0.72);
