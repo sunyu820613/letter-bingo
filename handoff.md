@@ -78,6 +78,7 @@
 - Bingo celebration is now keyed to completed line identifiers. Continue leaves prior marks and their acknowledged lines intact, so an existing line cannot replay Bingo; only a newly completed row, column, or diagonal can trigger the next celebration.
 - An incorrect unmarked-cell click now gives a 620 ms high-contrast red flash and subtle rebound without marking the cell. The strict mixed-case browser assertion also verifies that the wrong-case cell remains unselected while showing this feedback.
 - Continue now re-arms only the Bingo celebration audio lock. Since completed lines remain acknowledged, a prior line cannot replay, while a genuinely new later Bingo line plays its own celebration audio.
+- Perfect-streak rewards now count each newly completed Bingo after Continue as a fresh no-error segment. Three successive new Bingos without a wrong click trigger one random local reward; Restart preserves an in-progress streak, while a new game from Settings resets it.
 
 ## Known Issues
 

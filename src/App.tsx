@@ -166,8 +166,6 @@ export default function App() {
   const boardCellsRef = useRef(new Map<number, HTMLButtonElement>());
   const perfectStreakRef = useRef(0);
   const roundHadMistakeRef = useRef(false);
-  const roundIdRef = useRef(0);
-  const settledRoundIdRef = useRef(-1);
   const lastEasterEggRef = useRef<EasterEggKind | undefined>(undefined);
   const copy = (key: Parameters<typeof t>[1]) => t(settings.locale, key);
   const drawn = history;
@@ -282,12 +280,8 @@ export default function App() {
     });
   };
   const start = () => {
-    const preserveStreak =
-      bingo && settledRoundIdRef.current === roundIdRef.current;
-    if (!preserveStreak) perfectStreakRef.current = 0;
-    roundIdRef.current += 1;
+    if (!bingo) perfectStreakRef.current = 0;
     roundHadMistakeRef.current = false;
-    settledRoundIdRef.current = -1;
     setEasterEgg(undefined);
     setVictory(undefined);
     setVictoryOrigin(undefined);
@@ -318,6 +312,7 @@ export default function App() {
     setVictoryOrigin(undefined);
     setShowBingoPage(false);
     celebrationLockedRef.current = false;
+    roundHadMistakeRef.current = false;
     setMistakeIndex(undefined);
     setBingo(false);
     setPaused(false);
@@ -333,8 +328,6 @@ export default function App() {
     setPlaying(false);
   };
   const settlePerfectRound = () => {
-    if (settledRoundIdRef.current === roundIdRef.current) return;
-    settledRoundIdRef.current = roundIdRef.current;
     if (roundHadMistakeRef.current) {
       perfectStreakRef.current = 0;
       return;
