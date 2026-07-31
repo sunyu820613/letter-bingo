@@ -17,7 +17,7 @@ export class WebAudioScene {
       await this.context.resume();
       if (this.timer) return true;
       this.master = this.context.createGain();
-      this.master.gain.value = 0.035;
+      this.master.gain.value = 0.12;
       this.master.connect(this.context.destination);
       let step = 0;
       const play = () => {
@@ -34,12 +34,12 @@ export class WebAudioScene {
           notes[this.theme][step % notes[this.theme].length];
         gain.gain.setValueAtTime(0.0001, this.context.currentTime);
         gain.gain.exponentialRampToValueAtTime(
-          0.08,
+          0.2,
           this.context.currentTime + 0.04,
         );
         gain.gain.exponentialRampToValueAtTime(
-          0.0001,
-          this.context.currentTime + 0.75,
+         0.0001,
+         this.context.currentTime + 0.75,
         );
         oscillator.connect(gain).connect(this.master);
         oscillator.start();

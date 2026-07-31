@@ -38,9 +38,20 @@ export const EasterEgg = ({ kind, locale, motion, message, sign }: Props) => (
     )}
     {kind === "mole" && (
       <div className={styles.moleScene} aria-hidden="true">
+        <div className={styles.moleBody}>
+          <i className={styles.molePawLeft} />
+          <i className={styles.molePawRight} />
+          <i className={styles.moleHead}>
+            <i className={styles.moleEyeLeft} />
+            <i className={styles.moleEyeRight} />
+            <i className={styles.moleNose} />
+            <i className={styles.moleMouth} />
+            <i className={styles.moleCheekLeft} />
+            <i className={styles.moleCheekRight} />
+          </i>
+          <b>{sign}</b>
+        </div>
         <i className={styles.mound} />
-        <i className={styles.moleHead} />
-        <b>{sign}</b>
       </div>
     )}
   </div>

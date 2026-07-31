@@ -86,12 +86,21 @@
 - The Bingo dialog now exposes the localized flawless-streak counter and emits `[LetterBingo]` console diagnostics for increments, wrong-pick resets, and the selected reward. This makes a live failed reward report directly diagnosable from the browser console.
 - Browser diagnostics found that the Bingo dialog's generic child layout rule could collapse the reward overlay to zero height. The reward container now has higher selector specificity, preserving its full-screen overlay and visible animation for the full dialog lifetime.
 - The rocket reward enters from the left edge, crosses the screen horizontally, and exits to the right. Balloons begin above the Bingo result and rise beyond the top edge, while the mole remains centered beneath the result.
+- Local visual previews are available through `?previewReward=rocket`, `?previewReward=balloons`, and `?previewReward=mole`; each opens the matching reward immediately without needing to complete game rounds.
 
 ## Known Issues
+- Background music volume was too low; master gain raised from 0.035 to 0.12 and oscillator gain from 0.08 to 0.20.
 
 - Vite warns that the lazy-loaded R3F chunk exceeds its advisory size threshold; this is non-blocking and does not affect the verified build or game flows.
 - On browsers that block Web Audio after refresh, background music needs an explicit off/on gesture. The application degrades safely if Web Audio is unavailable.
 - Crystal Garden and Dream Atelier small header/status text could receive a later contrast polish; captured Chromium screenshots remain readable.
+
+## GitHub Pages Deployment
+
+- `vite.config.ts` updated with `base: '/letter-bingo/'` for GitHub Pages.
+- `.github/workflows/deploy.yml` created for automatic deployment on push to master.
+- To deploy: create a GitHub repo named `letter-bingo`, push to `origin master`, then enable GitHub Pages in repo settings (Source: GitHub Actions).
+- Visit: `https://sunyu820613.github.io/letter-bingo/`
 
 ## Blockers
 

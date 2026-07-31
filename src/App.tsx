@@ -4,6 +4,7 @@ import { t, type Locale } from "./i18n/translations";
 import { canMark, nextBoardDraw } from "./features/bingo/game";
 import { EasterEgg } from "./features/bingo/EasterEgg";
 import {
+  EASTER_EGGS,
   pickEasterEgg,
   type EasterEgg as EasterEggKind,
 } from "./features/bingo/easterEggLogic";
@@ -188,6 +189,17 @@ export default function App() {
       delete document.documentElement.dataset.theme;
     };
   }, [settings.theme]);
+  useEffect(() => {
+    const preview = new URLSearchParams(window.location.search).get(
+      "previewReward",
+    );
+    if (!EASTER_EGGS.includes(preview as EasterEggKind)) return;
+    setEasterEgg(preview as EasterEggKind);
+    setPerfectStreak(3);
+    setBingo(true);
+    setShowBingoPage(true);
+    setPlaying(true);
+  }, []);
   useEffect(() => {
     if (mistakeIndex === undefined) return;
     const timer = window.setTimeout(() => setMistakeIndex(undefined), 620);
