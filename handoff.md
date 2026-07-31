@@ -85,7 +85,7 @@
 - A dedicated Playwright flow verifies three different row Bingos on one board through the cinematic-click then Continue path; the third line produces a reward, confirming that clicking the rocket/Bingo reveal does not affect streak counting.
 - The Bingo dialog now exposes the localized flawless-streak counter and emits `[LetterBingo]` console diagnostics for increments, wrong-pick resets, and the selected reward. This makes a live failed reward report directly diagnosable from the browser console.
 - Browser diagnostics found that the Bingo dialog's generic child layout rule could collapse the reward overlay to zero height. The reward container now has higher selector specificity, preserving its full-screen overlay and visible animation for the full dialog lifetime.
-- The rocket reward now travels up the left-side visual lane and ends in the upper-left decoration area, keeping the central Bingo title and action buttons unobstructed.
+- Rocket and balloon rewards now originate from the Bingo center and rise vertically. The mole reward is centered directly beneath the Bingo result instead of using a side or corner position.
 
 ## Known Issues
 

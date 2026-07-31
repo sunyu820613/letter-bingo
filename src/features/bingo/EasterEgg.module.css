@@ -32,11 +32,10 @@
   pointer-events: none;
 }
 .rocketScene {
-  inset-inline-start: 8%;
-  inset-block-end: 7%;
+  inset: 47% auto auto 50%;
   inline-size: 94px;
   block-size: 138px;
-  transform: rotate(-37deg);
+  transform: translate(-50%, -50%) rotate(-6deg);
 }
 .rocketBody {
   position: absolute;
@@ -72,10 +71,10 @@
   filter: drop-shadow(0 0 10px #ffd18a);
 }
 .balloonScene {
-  inset-inline-end: 8%;
-  inset-block-end: -8%;
+  inset: 50% auto auto 50%;
   inline-size: 180px;
   block-size: 290px;
+  transform: translate(-50%, -50%);
 }
 .balloonScene i {
   position: absolute;
@@ -115,11 +114,10 @@
   background: #7ccbd9;
 }
 .moleScene {
-  inset-inline-start: 50%;
-  inset-block-end: 0;
+  inset: 70% auto auto 50%;
   width: 230px;
   height: 218px;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 }
 .mound {
   position: absolute;
@@ -201,27 +199,27 @@
 @keyframes rocket-flight {
   0% {
     opacity: 0;
-    transform: translate3d(-18px, 50px, 0) rotate(-37deg) scale(0.72);
+    transform: translate(-50%, -50%) rotate(-6deg) scale(0.72);
   }
   18% {
     opacity: 1;
   }
   100% {
     opacity: 1;
-    transform: translate3d(3vw, -62vh, 0) rotate(-37deg) scale(1.02);
+    transform: translate(-50%, -30vh) rotate(-6deg) scale(1.02);
   }
 }
 @keyframes balloon-rise {
   0% {
     opacity: 0;
-    transform: translate3d(0, 60px, 0) rotate(-4deg);
+    transform: translate(-50%, -20%) scale(0.68);
   }
   15% {
     opacity: 1;
   }
   100% {
     opacity: 1;
-    transform: translate3d(-25px, -48vh, 0) rotate(5deg);
+    transform: translate(-50%, -38vh) rotate(5deg);
   }
 }
 @keyframes mole-pop {
@@ -259,16 +257,14 @@
 }
 @media (max-width: 760px) {
   .rocketScene {
-    inset-inline-start: 1%;
-    transform: scale(0.72) rotate(-37deg);
+    transform: translate(-50%, -50%) scale(0.72) rotate(-6deg);
   }
   .balloonScene {
-    inset-inline-end: -8%;
-    transform: scale(0.72);
-    transform-origin: bottom right;
+    transform: translate(-50%, -50%) scale(0.72);
+    transform-origin: center;
   }
   .moleScene {
-    transform: translateX(-50%) scale(0.78);
-    transform-origin: bottom;
+    transform: translate(-50%, -50%) scale(0.78);
+    transform-origin: center;
   }
 }
