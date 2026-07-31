@@ -70,6 +70,7 @@ describe("data integrity", () => {
       "bingo",
       "bingoCelebration",
       "fullscreen",
+      "returnToSettings",
     ];
     for (const locale of ["en", "zh", "ja"] as const)
       keys.forEach((key) => expect(t(locale, key)).toBeTruthy());

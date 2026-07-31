@@ -318,6 +318,16 @@ export default function App() {
     setBingo(false);
     setPaused(false);
   };
+  const returnToSettings = () => {
+    audio.current?.pause();
+    stopBingoCelebration();
+    perfectStreakRef.current = 0;
+    setEasterEgg(undefined);
+    setVictory(undefined);
+    setVictoryOrigin(undefined);
+    setShowBingoPage(false);
+    setPlaying(false);
+  };
   const settlePerfectRound = () => {
     if (settledRoundIdRef.current === roundIdRef.current) return;
     settledRoundIdRef.current = roundIdRef.current;
@@ -615,16 +625,7 @@ export default function App() {
       <header className={styles.gameHeader}>
         <button
           className={styles.textButton}
-          onClick={() => {
-            audio.current?.pause();
-            stopBingoCelebration();
-            perfectStreakRef.current = 0;
-            setEasterEgg(undefined);
-            setVictory(undefined);
-            setVictoryOrigin(undefined);
-            setShowBingoPage(false);
-            setPlaying(false);
-          }}
+          onClick={returnToSettings}
         >
           {copy("back")}
         </button>
@@ -755,6 +756,9 @@ export default function App() {
             </button>
             <button className={styles.primary} onClick={start}>
               {copy("restart")}
+            </button>
+            <button className={styles.secondary} onClick={returnToSettings}>
+              {copy("returnToSettings")}
             </button>
           </div>
         </div>

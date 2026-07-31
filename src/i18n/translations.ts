@@ -45,6 +45,7 @@ const values = {
     musicUnavailable:
       "Background music is unavailable because no local music asset is provided.",
     continueGame: "Continue game",
+    returnToSettings: "Return to settings",
     boardLabel: "Bingo board",
     on: "ON",
     off: "OFF",
@@ -95,6 +96,7 @@ const values = {
     musicUnavailable:
       "\u672a\u63d0\u4f9b\u672c\u5730\u80cc\u666f\u97f3\u4e50\u8d44\u6e90\uff0c\u8be5\u529f\u80fd\u6682\u4e0d\u53ef\u7528\u3002",
     continueGame: "\u7ee7\u7eed\u6e38\u620f",
+    returnToSettings: "\u8fd4\u56de\u8bbe\u7f6e",
     boardLabel: "\u5bbe\u679c\u68cb\u76d8",
     on: "\u5f00",
     off: "\u5173",
@@ -147,6 +149,7 @@ const values = {
     musicUnavailable:
       "\u30ed\u30fc\u30ab\u30eb\u306e\u80cc\u666f\u97f3\u697d\u30d5\u30a1\u30a4\u30eb\u304c\u306a\u3044\u305f\u3081\u3001\u3053\u306e\u6a5f\u80fd\u306f\u4f7f\u3048\u307e\u305b\u3093\u3002",
     continueGame: "\u30b2\u30fc\u30e0\u3092\u7d9a\u3051\u308b",
+    returnToSettings: "\u8a2d\u5b9a\u306b\u623b\u308b",
     boardLabel: "\u30d3\u30f3\u30b4\u30dc\u30fc\u30c9",
     on: "\u30aa\u30f3",
     off: "\u30aa\u30d5",

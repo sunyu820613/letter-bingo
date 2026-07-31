@@ -29,6 +29,20 @@ const startPerfectRound = async (page: Page) => {
   await completeFirstRow(page);
 };
 
+test("Bingo dialog returns to settings through the game settings cleanup", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Board size").selectOption("3");
+  await startPerfectRound(page);
+
+  await page.getByRole("button", { name: "Return to settings" }).click();
+
+  await expect(page.getByLabel("Game setup")).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator('[aria-label="Bingo board"]')).toHaveCount(0);
+});
+
 test("three flawless new games show one random Easter egg", async ({
   page,
 }) => {
