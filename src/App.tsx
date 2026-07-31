@@ -35,9 +35,9 @@ type Settings = {
   interval: number;
   sound: boolean;
   effectsVolume: number;
-  motion: "low" | "balanced" | "high";
   backgroundMusic: boolean;
 };
+const motion = "high";
 const Ambient = lazy(() => import("./components/Ambient"));
 const images: Record<Theme, () => Promise<{ default: string }>> = {
   orbital: () => import("./assets/generated/orbital-command.webp"),
@@ -61,7 +61,6 @@ const defaults: Settings = {
   interval: 6,
   sound: true,
   effectsVolume: 1,
-  motion: "balanced",
   backgroundMusic: false,
 };
 const stored = (): Settings => {
@@ -113,12 +112,6 @@ const stored = (): Settings => {
         input.effectsVolume <= 1
           ? input.effectsVolume
           : defaults.effectsVolume,
-      motion:
-        input.motion === "low" ||
-        input.motion === "balanced" ||
-        input.motion === "high"
-          ? input.motion
-          : defaults.motion,
       backgroundMusic: false,
     };
   } catch {
@@ -183,11 +176,11 @@ export default function App() {
     localStorage.setItem("letter-bingo-settings", JSON.stringify(settings));
   }, [settings]);
   useEffect(() => {
-    document.documentElement.dataset.motion = settings.motion;
+    document.documentElement.dataset.motion = motion;
     return () => {
       delete document.documentElement.dataset.motion;
     };
-  }, [settings.motion]);
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
     return () => {
@@ -422,7 +415,7 @@ export default function App() {
       ).matches;
       setVictory({
         index,
-        phase: settings.motion === "low" || reducedMotion ? "reveal" : "charge",
+        phase: reducedMotion ? "reveal" : "charge",
       });
       return;
     }
@@ -442,7 +435,7 @@ export default function App() {
   if (!playing)
     return (
       <main
-        className={`${styles.app} ${styles[settings.theme]} ${styles[settings.motion]}`}
+        className={`${styles.app} ${styles[settings.theme]}`}
         style={rootStyle}
       >
         {stage}
@@ -577,20 +570,6 @@ export default function App() {
                 </label>
               )}
               <label>
-                {copy("animation")}
-                <select
-                  aria-label={copy("animation")}
-                  value={settings.motion}
-                  onChange={(event) =>
-                    update("motion", event.target.value as Settings["motion"])
-                  }
-                >
-                  <option value="low">{copy("low")}</option>
-                  <option value="balanced">{copy("balanced")}</option>
-                  <option value="high">{copy("high")}</option>
-                </select>
-              </label>
-              <label>
                 {copy("backgroundMusic")}
                 <input
                   aria-label={copy("backgroundMusic")}
@@ -618,7 +597,7 @@ export default function App() {
     );
   return (
     <main
-      className={`${styles.app} ${styles[settings.theme]} ${styles[settings.motion]}`}
+      className={`${styles.app} ${styles[settings.theme]}`}
       style={rootStyle}
     >
       {stage}
@@ -743,7 +722,7 @@ export default function App() {
             <EasterEgg
               kind={easterEgg}
               locale={settings.locale}
-              motion={settings.motion}
+              motion={motion}
               message={copy("perfectReward")}
               sign={copy("splendid")}
             />

@@ -74,6 +74,7 @@
 - Start, Continue, and Settings clear pending cinematic state; reduced-motion users retain the static gold treatment and readable rocket/BINGO state.
 - Verification: `npm run build` and `npm run test` passed (16 tests). `tests/bingoAudio.e2e.ts` passed (2 tests), including five-second automatic dialog transition, one audio play per round, sound-off suppression, and a new round replay. `tests/easterEgg.e2e.ts` and `tests/game.e2e.ts` passed (14 tests), including animation lock, pause, and perfect-streak regressions. The four mobile theme dialog-readability checks passed; the broad visual suite still has a non-product test-server disconnect after its first ten checks, and should be rerun in a stable local test-server session.
 - The Bingo dialog also offers a localized Return to settings action. It shares the existing header return cleanup path, stopping active audio and clearing the cinematic and streak state before displaying the main setup page.
+- Letter matching is exact-case (`A` only matches `A`; `a` only matches `a`). The user-facing animation-intensity selector and stored preference were removed; the game now consistently uses the high-motion treatment while retaining the system reduced-motion fallback.
 
 ## Known Issues
 

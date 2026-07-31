@@ -1,36 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("motion intensity applies visibly distinct letter and ambient effects", async ({
+test("game always uses the high-intensity animation treatment", async ({
   page,
 }) => {
   await page.goto("/");
-  const animation = page.getByLabel("Animation");
-
-  await animation.selectOption("low");
-  await page.getByRole("button", { name: "Start game" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-motion", "low");
-  await expect(page.locator("aside strong")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
-  await expect(page.locator('[class*="canvas"]')).toHaveCSS("display", "none");
-
-  await page.getByRole("button", { name: "Settings" }).click();
-  await animation.selectOption("balanced");
-  await page.getByRole("button", { name: "Start game" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-motion", "balanced");
-  await expect
-    .poll(() =>
-      page
-        .locator("aside strong")
-        .evaluate((element) => getComputedStyle(element).animationName),
-    )
-    .toContain("letter-enter");
-
-  await page.getByRole("button", { name: "Settings" }).click();
-  await animation.selectOption("high");
   await page.getByRole("button", { name: "Start game" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "high");
+  await expect(page.getByLabel("Animation")).toHaveCount(0);
   await expect
     .poll(() =>
       page
