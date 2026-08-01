@@ -317,6 +317,9 @@ export default function App() {
     play(firstLetter);
     if (settings.sound)
       audioScene.feedback(settings.theme, settings.effectsVolume);
+    if (settings.backgroundMusic) {
+      void audioScene.start(settings.theme);
+    }
   };
   const continueGame = () => {
     setEasterEgg(undefined);
@@ -332,6 +335,7 @@ export default function App() {
   const returnToSettings = () => {
     audio.current?.pause();
     stopBingoCelebration();
+    audioScene.stop();
     perfectStreakRef.current = 0;
     setPerfectStreak(0);
     setEasterEgg(undefined);
@@ -403,16 +407,6 @@ export default function App() {
     update("backgroundMusic", true);
     void audioScene.start(settings.theme);
   };
-  useEffect(() => {
-    const input = document.querySelector<HTMLInputElement>(
-      `input[aria-label="${copy("backgroundMusic")}"]`,
-    );
-    if (!input) return;
-    input.disabled = false;
-    const onClick = () => setMusic(!settings.backgroundMusic);
-    input.addEventListener("click", onClick, true);
-    return () => input.removeEventListener("click", onClick, true);
-  }, [settings.locale, settings.backgroundMusic, settings.theme]);
   const mark = (index: number) => {
     if (paused || bingo || victory || markedRef.current.has(index)) return;
     if (!canMark(board[index], current, false)) {
@@ -603,8 +597,7 @@ export default function App() {
                   aria-label={copy("backgroundMusic")}
                   type="checkbox"
                   checked={settings.backgroundMusic}
-                  disabled
-                  onChange={() => undefined}
+                  onChange={() => setMusic(!settings.backgroundMusic)}
                 />
               </label>
             </div>
@@ -776,3 +769,5 @@ export default function App() {
     </main>
   );
 }
+
+

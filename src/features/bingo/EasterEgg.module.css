@@ -299,10 +299,10 @@
   animation: mole-emerge 3.2s ease-in-out both;
 }
 .high .rocketScene {
-  animation: rocket-flight 4s cubic-bezier(0.12, 0.9, 0.18, 1) both;
+  animation: rocket-flight 6s cubic-bezier(0.12, 0.9, 0.18, 1) both;
 }
 .high .balloonScene {
-  animation: balloon-rise 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: balloon-rise 7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .high .moleBody {
   animation: mole-emerge 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -321,7 +321,7 @@
     opacity: 0;
     transform: translate(-140%, -50%) rotate(90deg) scale(0.72);
   }
-  18% {
+  25% {
     opacity: 1;
   }
   100% {
@@ -332,32 +332,36 @@
 @keyframes balloon-rise {
   0% {
     opacity: 0;
-    transform: translate(-50%, -20%) scale(0.68);
+    transform: translate(-50%, 20%) scale(0.68);
   }
-  10% {
+  15% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -40%) scale(1);
   }
-  /* Bob up and down near the bingo result */
-  20% {
-    transform: translate(-50%, -50%) scale(1);
+  /* Pause at bingo result area */
+  25% {
+    transform: translate(-50%, -40%) scale(1);
   }
-  30% {
-    transform: translate(-50%, calc(-50% - 10px)) scale(1);
+  /* Bob up and down slowly */
+  35% {
+    transform: translate(-50%, calc(-40% - 12px)) scale(1);
   }
-  40% {
-    transform: translate(-50%, -50%) scale(1);
+  45% {
+    transform: translate(-50%, -40%) scale(1);
   }
-  50% {
-    transform: translate(-50%, calc(-50% - 10px)) scale(1);
+  55% {
+    transform: translate(-50%, calc(-40% - 12px)) scale(1);
   }
-  60% {
-    transform: translate(-50%, -50%) scale(1);
+  65% {
+    transform: translate(-50%, -40%) scale(1);
   }
-  /* Rise and exit */
+  75% {
+    transform: translate(-50%, calc(-40% - 14px)) scale(1);
+  }
+  /* Rise and exit screen */
   100% {
-    opacity: 0.4;
-    transform: translate(-50%, -80vh) rotate(4deg) scale(1.1);
+    opacity: 0;
+    transform: translate(-50%, -100vh) rotate(4deg) scale(1.15);
   }
 }
 @keyframes mole-emerge {
