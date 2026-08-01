@@ -267,7 +267,15 @@ export default function App() {
       audioManifest[letter.toUpperCase()][settings.voice],
     );
     audio.current.volume = settings.effectsVolume;
-    audio.current.play().catch(() => undefined);
+    const el = audio.current;
+    const tryPlay = () => {
+      if (audio.current === el) el.play().catch(() => undefined);
+    };
+    if (el.readyState >= 2) {
+      tryPlay();
+    } else {
+      el.addEventListener('canplay', tryPlay, { once: true });
+    }
   };
   const draw = () => {
     if (paused || bingo || victory || drawing.current) return;
