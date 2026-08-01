@@ -1,5 +1,6 @@
-const oggSource = "/audio/effects/bingo_mixed_adults.ogg";
-const wavSource = "/audio/effects/bingo_mixed_adults.wav";
+import { assetPath } from "../../utils/assetPath";
+const oggSource = assetPath("/audio/effects/bingo_mixed_adults.ogg");
+const wavSource = assetPath("/audio/effects/bingo_mixed_adults.wav");
 
 let oggAudio: HTMLAudioElement | undefined;
 let wavAudio: HTMLAudioElement | undefined;
